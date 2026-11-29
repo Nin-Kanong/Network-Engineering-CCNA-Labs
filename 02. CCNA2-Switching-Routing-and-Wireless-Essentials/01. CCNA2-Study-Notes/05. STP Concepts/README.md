@@ -1,5 +1,4 @@
-STP
-
+<h1 align="center"> STP </h1>
 
 
 ---
@@ -380,73 +379,161 @@ Now we got successful all.
 
 ### Test STP automatic failover
 
+#### Normal Network
 
-## 13. Test STP Automatic Failover
-
-<details open>
-<summary><b>🟢 Normal Network</b></summary>
-
-```mermaid
+````mermaid
 flowchart TD
-    SW1["SW1 - Root Bridge"]
-    SW2["SW2 - Priority 8192"]
-    SW3["SW3 - Priority 32768"]
+    SW1["SW1 — Cisco 2960<br/>Root Bridge<br/>Priority: 4096"]
+    SW2["SW2 — Cisco 2960<br/>Secondary Root<br/>Priority: 8192"]
+    SW3["SW3 — Cisco 2960<br/>Non-Root Bridge<br/>Priority: 32768"]
 
-    SW1 ---|Forwarding| SW2
-    SW1 ---|Forwarding| SW3
-    SW2 -.-|Blocking| SW3
-    SW2 --- PC1["🖥️ PC1"]
-    SW3 --- PC2["🖥️ PC2"]
+    PC1["🖥️ PC1"]
+    PC2["🖥️ PC2"]
 
-    classDef root fill:#14532d,stroke:#22c55e,color:#fff
-    classDef sw fill:#15546b,stroke:#38bdf8,color:#fff
+    SW1 ---|"Fa0/1 ↔ Fa0/1<br/>DP ↔ RP · FWD"| SW2
+    SW1 ---|"Fa0/2 ↔ Fa0/1<br/>DP ↔ RP · FWD"| SW3
+    SW2 -.-|"Fa0/2 ↔ Fa0/2<br/>DP ↔ ALT · BLOCKING"| SW3
+
+    SW2 ---|"Fa0/3 · Access"| PC1
+    SW3 ---|"Fa0/3 · Access"| PC2
+
+    classDef root fill:#14532d,stroke:#22c55e,color:#ffffff,stroke-width:2px
+    classDef switch fill:#15546b,stroke:#38bdf8,color:#ffffff,stroke-width:2px
+    classDef pc fill:#1e293b,stroke:#94a3b8,color:#ffffff
 
     class SW1 root
-    class SW2,SW3 sw
+    class SW2,SW3 switch
+    class PC1,PC2 pc
 
     linkStyle 0,1,3,4 stroke:#22c55e,stroke-width:3px
-    linkStyle 2 stroke:#f59e0b,stroke-width:3px
-```
+    linkStyle 2 stroke:#f59e0b,stroke-width:3px,stroke-dasharray:6 4
+````
 
-**Traffic path:** PC1 → SW2 → SW1 → SW3 → PC2
 
-**Backup link:** Blocking
+#### After Link Failure
 
-</details>
-
-<details>
-<summary><b>🔴 Link Failure</b></summary>
-
-```mermaid
+````mermaid
 flowchart TD
-    SW1["SW1 - Root Bridge"]
-    SW2["SW2 - Priority 8192"]
-    SW3["SW3 - Priority 32768"]
+    SW1["SW1 — Cisco 2960<br/>Root Bridge<br/>Priority: 4096"]
+    SW2["SW2 — Cisco 2960<br/>Secondary Root<br/>Priority: 8192"]
+    SW3["SW3 — Cisco 2960<br/>Non-Root Bridge<br/>Priority: 32768"]
 
-    SW1 ---|Forwarding| SW2
-    SW1 -.-|Link Down| SW3
-    SW2 ---|Forwarding| SW3
-    SW2 --- PC1["🖥️ PC1"]
-    SW3 --- PC2["🖥️ PC2"]
+    PC1["🖥️ PC1"]
+    PC2["🖥️ PC2"]
 
-    classDef root fill:#14532d,stroke:#22c55e,color:#fff
-    classDef sw fill:#15546b,stroke:#38bdf8,color:#fff
+    SW1 ---|"Fa0/1 ↔ Fa0/1<br/>DP ↔ RP · FWD"| SW2
+    SW1 -.-|"Fa0/2 ↔ Fa0/1<br/>LINK FAILURE"| SW3
+    SW2 ---|"Fa0/2 ↔ Fa0/2<br/>DP ↔ RP · FORWARDING"| SW3
+
+    SW2 ---|"Fa0/3 · Access"| PC1
+    SW3 ---|"Fa0/3 · Access"| PC2
+
+    classDef root fill:#14532d,stroke:#22c55e,color:#ffffff,stroke-width:2px
+    classDef switch fill:#15546b,stroke:#38bdf8,color:#ffffff,stroke-width:2px
+    classDef pc fill:#1e293b,stroke:#94a3b8,color:#ffffff
 
     class SW1 root
-    class SW2,SW3 sw
+    class SW2,SW3 switch
+    class PC1,PC2 pc
 
     linkStyle 0,2,3,4 stroke:#22c55e,stroke-width:3px
-    linkStyle 1 stroke:#ef4444,stroke-width:3px
-```
-
-**Traffic path:** PC1 → SW2 → SW3 → PC2
-
-**Backup link:** Forwarding
-
-</details>
+    linkStyle 1 stroke:#ef4444,stroke-width:3px,stroke-dasharray:6 4
+````
 
 
 
 
+#### Shut down the connection between SW1 and SW2
 
 
+##### On SW1
+````
+SW1> enable
+SW1# configure terminal
+SW1(config)# interface fastEthernet 0/1
+SW1(config-if)# shutdown
+SW1(config-if)# end
+````
+
+<img width="863" height="642" alt="image" src="https://github.com/user-attachments/assets/679901c4-dc70-43cf-8054-64c6e14b9d99" />
+
+
+##### Check SW2
+````
+SW2> show spanning-tree vlan 1
+````
+
+**Output:**
+````
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    8193
+             Address     00E0.F97D.31BD
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8193  (priority 8192 sys-id-ext 1)
+             Address     00E0.F97D.31BD
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+````
+
+#### Check SW3
+
+````
+SW3> show spanning-tree vlan 1
+````
+**Output:**
+````
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    4097
+             Address     0050.0FE6.049E
+             Cost        19
+             Port        1(FastEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     00E0.8F56.7980
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/1            Root FWD 19        128.1    P2p
+````
+
+
+---
+
+
+#### Restore the original connection
+
+##### On SW1
+````
+SW1# configure terminal
+SW1(config)# interface fastEthernet 0/1
+SW1(config-if)# no shutdown
+SW1(config-if)# end
+````
+
+
+<img width="855" height="606" alt="image" src="https://github.com/user-attachments/assets/ab28313f-9e35-45f3-aeab-e5d1fc617f2c" />
+
+
+
+Now it was restore back.
+
+
+
+
+
+
+NOw we completed STP.

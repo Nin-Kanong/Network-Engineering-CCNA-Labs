@@ -166,7 +166,10 @@ Switch# show interfaces trunk
 | Startup configuration | Not present |
 | Interface descriptions | Removed |
 
-## 8. Fix the IOS Boot Path (Optional)
+
+---
+
+### 8. Fix the IOS Boot Path (Optional)
 
 If the Cisco Catalyst 2960G displays a `no such device` boot warning, verify that the IOS image exists in flash memory.
 

@@ -187,6 +187,14 @@ Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 0ms, Average = 0ms
 ````
 
+---
+
+
+
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/f90d2a18-ca06-4f44-bffc-bf2320638561" />
+
+
+
 Now we completed the lab.
 
 ------      

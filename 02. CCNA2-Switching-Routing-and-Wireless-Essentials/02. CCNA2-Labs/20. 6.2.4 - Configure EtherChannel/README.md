@@ -987,7 +987,208 @@ Now we got successful.
 
 
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/f7bb6bba-8caa-40ad-b889-eb0470df7eb3" />
+
+
+Now we got full score.
+
+-----------------
+
+
+### Summary Configuration Commands
+
+#### Full configuration for S1
+
+````
+enable
+configure terminal
+hostname S1
+no ip domain-lookup
+
+interface range fastEthernet 0/21 - 22
+shutdown
+switchport mode trunk
+channel-group 1 mode desirable
+exit
+
+interface port-channel 1
+description PAGP_TO_S3
+switchport mode trunk
+exit
+
+interface range gigabitEthernet 0/1 - 2
+shutdown
+switchport mode trunk
+channel-group 2 mode active
+exit
+
+interface port-channel 2
+description LACP_TO_S2
+switchport mode trunk
+exit
+
+spanning-tree vlan 1 root primary
+
+line console 0
+logging synchronous
+exit
+
+end
+````
+
+
+#### Full configuration for S2
+````
+enable
+configure terminal
+hostname S2
+no ip domain-lookup
+
+interface range gigabitEthernet 0/1 - 2
+shutdown
+switchport mode trunk
+channel-group 2 mode active
+exit
+
+interface port-channel 2
+description LACP_TO_S1
+switchport mode trunk
+exit
+
+interface range fastEthernet 0/23 - 24
+shutdown
+switchport mode trunk
+channel-group 3 mode passive
+exit
+
+interface port-channel 3
+description LACP_TO_S3
+switchport mode trunk
+exit
+
+line console 0
+logging synchronous
+exit
+
+end
+````
 
 
 
+#### Full configuration for S3
+````
+enable
+configure terminal
+hostname S3
+no ip domain-lookup
+
+interface range fastEthernet 0/21 - 22
+shutdown
+switchport mode trunk
+channel-group 1 mode desirable
+exit
+
+interface port-channel 1
+description PAGP_TO_S1
+switchport mode trunk
+exit
+
+interface range fastEthernet 0/23 - 24
+shutdown
+switchport mode trunk
+channel-group 3 mode active
+exit
+
+interface port-channel 3
+description LACP_TO_S2
+switchport mode trunk
+exit
+
+line console 0
+logging synchronous
+exit
+
+end
+````
+
+
+-----
+
+
+#### Enable all member interfaces
+
+
+##### On S1
+````
+configure terminal
+
+interface port-channel 1
+no shutdown
+exit
+
+interface port-channel 2
+no shutdown
+exit
+
+interface range fastEthernet 0/21 - 22
+no shutdown
+exit
+
+interface range gigabitEthernet 0/1 - 2
+no shutdown
+exit
+
+end
+write memory
+````
+
+
+
+##### On S2
+````
+configure terminal
+
+interface port-channel 2
+no shutdown
+exit
+
+interface port-channel 3
+no shutdown
+exit
+
+interface range gigabitEthernet 0/1 - 2
+no shutdown
+exit
+
+interface range fastEthernet 0/23 - 24
+no shutdown
+exit
+
+end
+write memory
+````
+
+##### On S3
+````
+configure terminal
+
+interface port-channel 1
+no shutdown
+exit
+
+interface port-channel 3
+no shutdown
+exit
+
+interface range fastEthernet 0/21 - 24
+no shutdown
+exit
+
+end
+write memory
+````
+
+
+
+------------------
 

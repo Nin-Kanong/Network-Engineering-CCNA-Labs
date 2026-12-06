@@ -71,6 +71,20 @@ S3(config)# end
 ````
 
 
+##### Command explanation
+
+| Command               | Description                                                |
+| --------------------- | ---------------------------------------------------------- |
+| `enable`              | Enters privileged EXEC mode.                               |
+| `configure terminal`  | Enters global configuration mode.                          |
+| `hostname`            | Configures the switch name.                                |
+| `no ip domain-lookup` | Disables unwanted DNS lookups.                             |
+| `line console 0`      | Enters console configuration mode.                         |
+| `logging synchronous` | Prevents console messages from interrupting command entry. |
+| `end`                 | Returns to privileged EXEC mode.                           |
+
+
+
 #### Verify existing interface configurations
 
 ##### On S1
@@ -79,6 +93,9 @@ S1# show interfaces | include Ethernet
 S1# show interfaces status
 S1# show interfaces trunk
 ````
+
+<img width="706" height="866" alt="image" src="https://github.com/user-attachments/assets/4d5f9f52-43e6-4146-96d3-74388c7787ad" />
+
 
 ##### On S2
 ````
@@ -167,6 +184,39 @@ S3# write memory
 ````
 
 
+---
+
+
+
+#### Verify:
+
+##### show interfaces trunk
+
+**Output:**
+````
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      auto         n-802.1q       trunking      1
+Gig0/2      auto         n-802.1q       trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      1-1005
+Gig0/2      1-1005
+
+Port        Vlans allowed and active in management domain
+Gig0/1      1
+Gig0/2      1
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      none
+Gig0/2      none
+````
+
+
+> In this repeat it all three switches.
+
+
+
+
 -----------------
 
 
@@ -204,12 +254,29 @@ In this part, we will configure Port-channel 1 between **S1** and **S3** using P
 S1# show interfaces trunk
 ````
 
+**Output:**
+````
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/21      auto         n-802.1q       trunking      1
+Fa0/22      auto         n-802.1q       trunking      1
+Gig0/1      auto         n-802.1q       trunking      1
+Gig0/2      auto         n-802.1q       trunking      1
+````
+
+
+
 **On S3:**
 ````
 S3# show interfaces trunk
 ````
-
-
+**Output:**
+````
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/21      on           802.1q         trunking      1
+Fa0/22      on           802.1q         trunking      1
+Fa0/23      on           802.1q         trunking      1
+Fa0/24      on           802.1q         trunking      1
+````
 
 > Ensure that ``Fa0/21`` and ``Fa0/22`` are trunks with native VLAN 1.
 
@@ -232,6 +299,13 @@ S3(config-if-range)# end
 ````
 
 
+
+Now after we shutdown all then back to our **Switch 1** and **Switch 3** is down:
+
+
+<img width="1048" height="581" alt="image" src="https://github.com/user-attachments/assets/108bdc12-e046-4f1c-8161-d3fbe1bb50a5" />
+
+
 > In this we shut down both sides before configuring EtherChannel to reduce the risk of an EtherChannel misconfiguration.
 
 
@@ -252,8 +326,6 @@ S1(config)# end
 ````
 
 
-
-
 ##### Configure PAgP on S3
 ````
 S3# configure terminal
@@ -269,6 +341,8 @@ S3(config-if)# exit
 ````
 S3(config)# end
 ````
+
+
 
 ##### Enable EtherChannel interfaces on S1
 ````
@@ -301,6 +375,11 @@ S3# write memory
 
 
 
+After configure **S1** and **S3** now we see it up again:
+
+<img width="997" height="582" alt="image" src="https://github.com/user-attachments/assets/967d6631-1032-414b-b514-a0be207b1bf2" />
+
+
 ----
 
 
@@ -312,9 +391,52 @@ S3# write memory
 S1# show etherchannel summary
 ````
 
+**Output:**
+````
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           PAgP   Fa0/21(P) Fa0/22(P)
+````
+
+
+
 ##### Verify S3
 ````
 S3# show etherchannel summary
+````
+**Output:**
+````
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           PAgP   Fa0/21(P) Fa0/22(P) 
 ````
 
 
@@ -325,11 +447,41 @@ On S1 and S3:
 show interfaces trunk
 ````
 
+**Output:**
+````
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      1
+Gig0/1      auto         n-802.1q       trunking      1
+Gig0/2      auto         n-802.1q       trunking      1
+````
+
+> Then repeat it on **S3**.
 
 
 ##### Verify STP
 ````
 show spanning-tree
+````
+**Output:**
+````
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.436E.8494
+             Cost        12
+             Port        27(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     000A.F313.2395
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Desg FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+Po1              Root FWD 12        128.27   P2p
 ````
 
 
@@ -338,8 +490,10 @@ show spanning-tree
 ````
 show interfaces port-channel 1
 ````
+<img width="710" height="427" alt="image" src="https://github.com/user-attachments/assets/81215da5-d223-4218-a5ae-f4097a01da47" />
 
 
+Mow we see it **Up**.
 
 --------------------
 
@@ -461,14 +615,55 @@ S2# write memory
 S1# show etherchannel summary
 ````
 
+**Output:**
+````
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           PAgP   Fa0/21(P) Fa0/22(P) 
+2      Po2(SU)           LACP   Gig0/1(P) Gig0/2(P)
+````
+
+
 
 ##### Verify S2
 ````
 S2# show etherchannel summary
 ````
 
+**Output:**
+````
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
 
 
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Gig0/1(P) Gig0/2(P)
+````
 
 
 ##### Verify trunk status
@@ -477,12 +672,25 @@ On S1 and S2:
 show interfaces trunk
 ````
 
+**Output:**
+````
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      1
+Po2         on           802.1q         trunking      1
+````
+
+Then repeat it in **S2**.
 
 
 ##### Verify Port-channel 2
 ````
 show interfaces port-channel 2
 ````
+
+<img width="632" height="426" alt="image" src="https://github.com/user-attachments/assets/fb81bdff-872b-48de-a46e-9623a51f4a6c" />
+
+
+Nwo we see it **Up**.
 
 
 
@@ -491,8 +699,26 @@ show interfaces port-channel 2
 show spanning-tree
 ````
 
+**Output:**
+````
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.436E.8494
+             Cost        12
+             Port        27(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
 
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     000A.F313.2395
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
 
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po2              Desg FWD 3         128.28   P2p
+Po1              Root FWD 12        128.27   P2p
+````
 
 -----------
 
@@ -505,7 +731,7 @@ In this we will configure Port-channel 3 between S2 and S3 using LACP Passive an
 
 #### Step 1: Configure Port Channel 3
 
-<img width="300" height="146" alt="download" src="https://github.com/user-attachments/assets/d8043f3a-e500-4947-9e14-33a987e15fd1" />
+<img width="1024" height="550" alt="download" src="https://github.com/user-attachments/assets/d8043f3a-e500-4947-9e14-33a987e15fd1" />
 
 
 | Setting            | Value     |
@@ -612,6 +838,10 @@ S3# write memory
 ````
 
 
+Now after we completed to configure **S2** and **S3**, now we see it **UP**:
+
+
+<img width="990" height="570" alt="image" src="https://github.com/user-attachments/assets/765b7cef-e5e8-4fb9-8c5c-1a04c1f314f8" />
 
 
 ----
@@ -626,6 +856,30 @@ S3# write memory
 ````
 S2# show etherchannel summary
 ````
+**Output:**
+````
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Gig0/1(P) Gig0/2(P) 
+3      Po3(SU)           LACP   Fa0/23(P) Fa0/24(P) 
+````
+
+
+
 
 
 ##### Verify S3
@@ -633,7 +887,28 @@ S2# show etherchannel summary
 S3# show etherchannel summary
 ````
 
+**Output:**
+````
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
 
+
+Number of channel-groups in use: 3
+Number of aggregators:           3
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           PAgP   Fa0/21(P) Fa0/22(P) 
+2      Po2(SD)           LACP   Gig0/1(D) Gig0/2(D) 
+3      Po3(SU)           LACP   Fa0/23(P) Fa0/24(P)
+````
 
 ##### Verify trunk interfaces
 On S2 and S3:
@@ -679,42 +954,36 @@ S1# write memory
 S1# show spanning-tree active
 ````
 
+**Output:**
+````
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    24577
+             Address     000A.F313.2395
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    24577  (priority 24576 sys-id-ext 1)
+             Address     000A.F313.2395
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po2              Desg FWD 3         128.28   P2p
+Po1              Desg FWD 12        128.27   P2p
+````
+
+
+
+Now we got successful.
+
+----
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#### Now we got successful to completed the Lab:
 
 
 

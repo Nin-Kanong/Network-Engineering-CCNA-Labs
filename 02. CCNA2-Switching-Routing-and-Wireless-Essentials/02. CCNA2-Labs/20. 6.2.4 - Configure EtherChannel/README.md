@@ -7,6 +7,8 @@
 
 ### Lab Guide
 
+[6.2.4 Packet Tracer - Configure EtherChannel.docx](https://github.com/user-attachments/files/35942570/6.2.4.Packet.Tracer.-.Configure.EtherChannel.docx)
+
 
 
 ---
@@ -19,6 +21,16 @@
 | 1             | S1: F0/21, F0/22; S3: F0/21, F0/22 | PAgP            |
 | 2             | S1: G0/1, G0/2; S2: G0/1, G0/2     | LACP            |
 | 3             | S2: F0/23, F0/24; S3: F0/23, F0/24 | Negotiated LACP |
+
+
+---
+
+
+### Objectives
+- **Part 1**: Configure Basic Switch Settings
+- **Part 2**: Configure an EtherChannel with Cisco PAgP
+- **Part 3**: Configure an 802.3ad LACP EtherChannel
+- **Part 4**: Configure a Redundant EtherChannel Link
 
 
 ---

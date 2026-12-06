@@ -1,4 +1,4 @@
-<h1 align="center"> STP </h1>
+<h1 align="center"> Configure STP </h1>
 
 
 
@@ -29,12 +29,9 @@ Connect the devices using exactly these interfaces.
 
 ---
 
+## Configure IP addresses
 
-## Walkthrough 
-
-### Configure IP addresses
-
-#### PC1
+### PC1
 
 Click **PC1** → **Desktop** → **IP Configuration** → **Static**:
 | Field | Value |
@@ -45,7 +42,7 @@ Click **PC1** → **Desktop** → **IP Configuration** → **Static**:
 
 
 
-#### PC2
+### PC2
 
 Click **PC2** → **Desktop** → **IP Configuration** → **Static**:
 
@@ -59,6 +56,9 @@ Click **PC2** → **Desktop** → **IP Configuration** → **Static**:
 
 ---
 
+
+
+## Configure Switch 
 
 ### Configure SW1 – Primary Root Bridge
 
@@ -215,7 +215,7 @@ SW3# write memory
 ----
 
 
-#### Root Bridge election
+### Root Bridge election
 STP selects the switch with the lowest Bridge ID.
 
 | Switch | Configured priority | Displayed priority |
@@ -231,10 +231,10 @@ STP selects the switch with the lowest Bridge ID.
 
 
 
-### Verify STP configuration
+## Verify STP configuration
 
 
-#### Check SW1
+### Check SW1
 ````
 show spanning-tree
 ````
@@ -266,7 +266,7 @@ Fa0/1            Desg FWD 19        128.1    P2p
 
 
 
-#### Check SW2
+### Check SW2
 ````
 show spanning-tree vlan 1
 ````
@@ -294,7 +294,7 @@ Fa0/3            Desg FWD 19        128.3    P2p
 ````
 
 
-#### Check SW3
+### Check SW3
 ````
 show spanning-tree vlan 1
 ````

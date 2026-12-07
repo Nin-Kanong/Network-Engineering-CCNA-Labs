@@ -101,7 +101,7 @@ In this we use **Copper Straight-Through**.
 
 ### Configure router setting
 
-Click on **Router** -> **CLI**, then if the initial configuration dialog appears, enter no.
+Click on **Router** -> **CLI**, then if the initial configuration dialog appears, enter ``no`` and enter:
 ````
 Router> enable
 Router# configure terminal
@@ -139,8 +139,19 @@ Then after completed, then verify it:
 ````
 DHCP-Server# show ip interface brief
 ````
+**Output:**
+````
+Interface              IP-Address      OK? Method Status                Protocol 
+FastEthernet0/0        192.168.1.1     YES manual up                    up 
+FastEthernet0/1        192.168.2.1     YES manual up                    up 
+Vlan1                  unassigned      YES unset  administratively down down
+````
 
-
+Now we see it **Up**:
+````
+FastEthernet0/0        192.168.1.1     YES manual up                    up 
+FastEthernet0/1        192.168.2.1     YES manual up                    up 
+````
 
 ----
 

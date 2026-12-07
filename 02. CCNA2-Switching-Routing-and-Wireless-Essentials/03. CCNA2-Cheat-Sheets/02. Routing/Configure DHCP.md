@@ -167,6 +167,45 @@ DHCP-Server(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
 DHCP-Server(config)# ip dhcp excluded-address 192.168.2.1 192.168.2.10
 ````
 
+In this mean:
+````mermaid
+flowchart TB
+    subgraph LAN1["LAN 1 — 192.168.1.0/24"]
+        direction LR
+        A[".0<br/>Network"]
+        B[".1 – .10<br/>10 Excluded"]
+        C[".11 – .254<br/>244 Available"]
+        D[".255<br/>Broadcast"]
+
+        A ~~~ B ~~~ C ~~~ D
+    end
+
+    subgraph LAN2["LAN 2 — 192.168.2.0/24"]
+        direction LR
+        E[".0<br/>Network"]
+        F[".1 – .10<br/>10 Excluded"]
+        G[".11 – .254<br/>244 Available"]
+        H[".255<br/>Broadcast"]
+
+        E ~~~ F ~~~ G ~~~ H
+    end
+
+    LAN1 ~~~ LAN2
+
+    classDef reserved fill:#334155,stroke:#94a3b8,color:#f8fafc,stroke-width:2px
+    classDef excluded fill:#7f1d1d,stroke:#ef4444,color:#fecaca,stroke-width:2px
+    classDef available fill:#14532d,stroke:#22c55e,color:#bbf7d0,stroke-width:2px
+
+    class A,D,E,H reserved
+    class B,F excluded
+    class C,G available
+
+    style LAN1 fill:#0f172a,stroke:#475569,color:#f8fafc,stroke-width:2px
+    style LAN2 fill:#0f172a,stroke:#475569,color:#f8fafc,stroke-width:2px
+````
+
+
+
 
 
 ### Create DHCP Pool for LAN 1
@@ -228,7 +267,32 @@ After complted all, then verify it:
 ````
 DHCP-Server# show ip dhcp pool
 ````
+**Output:**
+````
+Pool LAN1 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Excluded addresses             : 2
+ Pending event                  : none
 
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 192.168.1.1          192.168.1.1      - 192.168.1.254     0    / 2     / 254
+
+Pool LAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Excluded addresses             : 2
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 192.168.2.1          192.168.2.1      - 192.168.2.254     0    / 2     / 254
+````
 
 
 
@@ -306,24 +370,181 @@ SW2# write memory
 
 Click on **PC1**, then go to **Desktop** → **IP Configuration** → **DHCP**:
 
+<img width="977" height="668" alt="image" src="https://github.com/user-attachments/assets/6983d525-970d-4b81-b456-f2f16e214265" />
 
 
 
 Then repeat it all **PC**.
 
 
+------
+
+
+
+## Part 7: Verify DHCP Server Configuration & Test:
+
+
+### Verify DHCP bindngs
+
+
+on router:
+````
+DHCP-Server# show ip dhcp binding
+````
+
+**Output:**
+````
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.1.11     000C.85E3.0315           --                     Automatic
+192.168.1.12     0090.2B22.640D           --                     Automatic
+192.168.1.13     00D0.BCCB.D3D6           --                     Automatic
+192.168.2.11     0001.C711.C6E3           --                     Automatic
+192.168.2.12     0090.0C14.32B7           --                     Automatic
+192.168.2.13     000B.BE8E.1D0D           --                     Automatic
+````
 
 
 
 
 
+#### Test
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/d0d1286c-20eb-4500-8bdd-82c523ff9d61" />
+
+
+
+Now in this after we send message to different computer, and now it have connectivity.
+
+
+------
+
+
+
+#### Now we completed the Lab:
+
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/e6d36f65-f619-48cd-8583-9def229a75f3" />
+
+
+
+
+-----------------
+
+
+
+## Summary Configuration Commands
+
+
+### DHCP-Server - full Configuration
+````
+enable
+configure terminal
+hostname DHCP-Server
+no ip domain-lookup
+service dhcp
+
+interface fastEthernet 0/0
+description CONNECTION_TO_SW1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface fastEthernet 0/1
+description CONNECTION_TO_SW2
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp excluded-address 192.168.2.1 192.168.2.10
+
+ip dhcp pool LAN1
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+exit
+
+ip dhcp pool LAN2
+network 192.168.2.0 255.255.255.0
+default-router 192.168.2.1
+dns-server 8.8.8.8
+exit
+
+line console 0
+logging synchronous
+exit
+
+end
+write memory
+````
+
+
+
+### SW1 - Full Configuration
+
+````
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+
+interface range fastEthernet 0/1 - 3
+switchport mode access
+switchport access vlan 1
+spanning-tree portfast
+no shutdown
+exit
+
+interface fastEthernet 0/4
+description CONNECTION_TO_DHCP_SERVER
+switchport mode access
+switchport access vlan 1
+no shutdown
+exit
+
+line console 0
+logging synchronous
+exit
+
+end
+write memory
+````
 
 
 
 
 
+### SW2 - Full Configuration
+
+````
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+
+interface range fastEthernet 0/2 - 4
+switchport mode access
+switchport access vlan 1
+spanning-tree portfast
+no shutdown
+exit
+
+interface fastEthernet 0/1
+description CONNECTION_TO_DHCP_SERVER
+switchport mode access
+switchport access vlan 1
+no shutdown
+exit
+
+line console 0
+logging synchronous
+exit
+
+end
+write memory
+````
 
 
 
-
-
+-----------

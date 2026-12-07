@@ -1,4 +1,4 @@
-<h1 align="center"> Auto-MDIX - Cisco Switch Cheat Sheet </h1>
+<h1 align="center"> Auto-MDIX  </h1>
 
 
 **Auto-MDIX (Automatic Medium-Dependent Interface Crossover)** automatically detects whether a Straight-through or Crossover cable is needed.

@@ -47,6 +47,12 @@
 
 ## Walkthrough
 
+<img width="1237" height="668" alt="image" src="https://github.com/user-attachments/assets/7e7bd834-5755-4f38-b5a7-8f93b92f774b" />
+
+
+
+---
+
 ### Part 1: Configure a Router as a DHCP Server
 
 In this we will configure R2 as the centralized DHCP server for the R1 and R3 LANs.

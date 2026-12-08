@@ -6,6 +6,8 @@
 
 ### Lab Guide
 
+[9.3.3 Packet Tracer - HSRP Configuration Guide.docx](https://github.com/user-attachments/files/36051729/9.3.3.Packet.Tracer.-.HSRP.Configuration.Guide.docx)
+
 
 
 ---
@@ -71,6 +73,19 @@ Go to **PC-A** → **Desktop** → **Command Prompt**, then enter:
 ````cmd
 tracert 209.165.200.226
 ````
+**Output:**
+````
+Tracing route to 209.165.200.226 over a maximum of 30 hops: 
+
+  1   0 ms      1 ms      0 ms      192.168.1.1
+  2   1 ms      0 ms      0 ms      10.1.1.2
+  3   *         0 ms      0 ms      10.100.100.2
+  4   *         0 ms      0 ms      209.165.200.226
+
+Trace complete.
+````
+
+> So in this it work `PC-A → R1 → R2 → I-Net → Web Server`.
 
 
 #### Step 2: Trace the path to the Web Server from PC-B.
@@ -80,17 +95,34 @@ Go to **PC-B** → **Desktop** → **Command Prompt**:
 
 tracert 209.165.200.226
 ````
+**Output:**
+````
+Tracing route to 209.165.200.226 over a maximum of 30 hops: 
 
+  1   0 ms      0 ms      1 ms      192.168.1.3
+  2   *         *         0 ms      10.1.1.2
+  3   0 ms      10 ms     0 ms      10.100.100.2
+  4   0 ms      0 ms      0 ms      209.165.200.226
 
+Trace complete.
+````
+
+> So in this it work `PC-B → R1 → R2 → I-Net → Web Server`.
 
 
 #### Step 3: Observe the network behavior when R3 becomes unavailable
 
 ##### Disconnect R3 from S3
 
-Select the **Delete** tool in Packet Tracer and delete only the cable between R3 and S3.
+Select the **Delete** tool in Packet Tracer and delete only the cable between **R3** and **S3**.
 
-Alternatively, for an easier reversible test, shut down R3's LAN interface.
+<img width="1160" height="642" alt="image" src="https://github.com/user-attachments/assets/b9097287-85b5-4fda-958a-e99e2cf73fca" />
+
+
+<img width="1145" height="631" alt="image" src="https://github.com/user-attachments/assets/f3cce509-4fbe-4cb4-a597-437f8dfb2825" />
+
+
+Alternatively, for an easier reversible test, shut down **R3**'s LAN interface.
 ````
 R3> enable
 R3# configure terminal
@@ -105,6 +137,18 @@ R3(config-if)# end
 tracert 209.165.200.226
 ping 209.165.200.226
 ````
+**Output:**
+````
+Tracing route to 209.165.200.226 over a maximum of 30 hops: 
+
+  1   *         *         *         Request timed out.
+  2   *         *         *         Request timed out.
+  3   *         *         *         Request timed out.
+  4   *         *         *         Request timed out.
+  5   *         *         *         Request timed out.
+````
+
+Now it show `Request timed out`.
 
 
 
@@ -126,11 +170,21 @@ ping 209.165.200.226
 
 ##### Restore the connection
 
-If you deleted the cable, reconnect it using **Copper Straight-Through**.
+If we deleted the cable, reconnect it using **Copper Straight-Through**.
 
 | Source | Interface | Destination | Interface |
 | ------ | --------- | ----------- | --------- |
 | S3     | Gi0/2     | R3          | Gi0/0     |
+
+
+> **Note**: In this I ready delete cable, then I conect it back:
+
+<img width="1126" height="625" alt="image" src="https://github.com/user-attachments/assets/e11e3464-45da-46b4-a2d1-ce98b3ba604f" />
+
+
+<img width="1117" height="591" alt="image" src="https://github.com/user-attachments/assets/e251476f-e30e-45c0-888f-04e3a5086f28" />
+
+
 
 If we used the `shutdown` command instead, restore the interface:
 
@@ -143,14 +197,29 @@ R3(config-if)# end
 
 
 
+
 ##### Verify connectivity again.
 On **PC-B**:
 ````cmd
 ping 209.165.200.226
 tracert 209.165.200.226
 ````
+**Output:**
+````
+Pinging 209.165.200.226 with 32 bytes of data:
 
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
 
+Ping statistics for 209.165.200.226:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+````
+
+Now the connectivity was return after the interface becomes operational.
 
 -------------
 
@@ -236,22 +305,72 @@ On **R1**:
 ````
 R1# show standby
 ````
+**Output:**
+````
+GigabitEthernet0/1 - Group 1 (version 2)
+  State is Active
+    6 state changes, last state change 00:25:59
+  Virtual IP address is 192.168.1.254
+  Active virtual MAC address is 0000.0C9F.F001
+    Local virtual MAC address is 0000.0C9F.F001 (v2 default)
+  Hello time 3 sec, hold time 10 sec
+    Next hello sent in 2.645 secs
+  Preemption enabled
+  Active router is local
+  Standby router is unknown
+  Priority 150 (configured 150)
+  Group name is hsrp-Gig0/1-1 (default)
+````
+
 
 
 On **R3**:
 ````
 R3# show standby
 ````
-
-
+**Output:**
+````
+GigabitEthernet0/0 - Group 1 (version 2)
+  State is Standby
+    5 state changes, last state change 00:26:43
+  Virtual IP address is 192.168.1.254
+  Active virtual MAC address is 0000.0C9F.F001
+    Local virtual MAC address is 0000.0C9F.F001 (v2 default)
+  Hello time 3 sec, hold time 10 sec
+    Next hello sent in 1.063 secs
+  Preemption disabled
+  Active router is 192.168.1.1
+  Standby router is local
+  Priority 100 (default 100)
+  Group name is hsrp-Gig0/0-1 (default)
+````
 
 ##### Verify the HSRP summary:
 
-On both routers:
+On **R1**:
 ````
-show standby brief
+R1# show standby brief
+````
+**Output:**
+````
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Gig0/1      1    150 P Active   local           192.168.1.3     192.168.1.254
 ````
 
+On **R2**:
+````
+R3# show standby brief
+````
+
+**Output:**
+````
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Gig0/0      1    100   Standby  192.168.1.1     local           192.168.1.254 
+````
 
 
 ##### Change the default gateway address for PC-A, PC-B, S1 and S3.
@@ -263,9 +382,12 @@ Go to **PC-A** → **Desktop** → **IP Configuration** → **Static**:
 
 | Field | Value |
 | :--- | :--- |
-| **IPv4 Address** | 192.168.1.101 |
-| **Subnet Mask** | 255.255.255.0 |
-| **Default Gateway** | 192.168.1.254 |
+| **IPv4 Address** | ``192.168.1.101`` |
+| **Subnet Mask** | ``255.255.255.0`` |
+| **Default Gateway** | ``192.168.1.254`` |
+
+
+<img width="975" height="677" alt="image" src="https://github.com/user-attachments/assets/600fe116-3754-4712-8979-c6b54b10f876" />
 
 
 
@@ -276,9 +398,14 @@ Go to **PC-B** → **Desktop** → **IP Configuration** → **Static**:
 
 | Field | Value |
 | :--- | :--- |
-| **IPv4 Address** | 192.168.1.103 |
-| **Subnet Mask** | 255.255.255.0 |
-| **Default Gateway** | 192.168.1.254 |
+| **IPv4 Address** | ``192.168.1.103`` |
+| **Subnet Mask** | ``255.255.255.0`` |
+| **Default Gateway** | ``192.168.1.254`` |
+
+<img width="980" height="733" alt="image" src="https://github.com/user-attachments/assets/015e925d-3c29-4c4e-a578-0aca6f3a5ede" />
+
+
+> **Note**: In this it may auto.
 
 
 **Configure S1 default gateway**:
@@ -313,8 +440,20 @@ ping 209.165.200.226
 tracert 209.165.200.226
 ````
 
+**Output:**
+````
+Pinging 192.168.1.254 with 32 bytes of data:
 
+Reply from 192.168.1.254: bytes=32 time<1ms TTL=255
+Reply from 192.168.1.254: bytes=32 time<1ms TTL=255
+Reply from 192.168.1.254: bytes=32 time<1ms TTL=255
+Reply from 192.168.1.254: bytes=32 time<1ms TTL=255
 
+Ping statistics for 192.168.1.254:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+````
 
 -------
 
@@ -333,14 +472,30 @@ On **PC-B**:
 ````cmd
 tracert 209.165.200.226
 ````
+**Output:**
+````
 
+Tracing route to 209.165.200.226 over a maximum of 30 hops: 
 
+  1   *         0 ms      0 ms      192.168.1.3
+  2   0 ms      1 ms      0 ms      10.1.1.2
+  3   1 ms      0 ms      1 ms      10.100.100.2
+  4   0 ms      0 ms      0 ms      209.165.200.226
+
+Trace complete.
+````
+
+> In this it mean `PC-B → R1 → R2 → I-Net → Web Server`.
 
 #### Step 2: Break the link to R1.
 
 **Disconnect R1 from S1**:
 
 Use the Delete tool to remove the cable between **R1** and **S1**.
+
+<img width="1917" height="1067" alt="image" src="https://github.com/user-attachments/assets/cc02a6f4-adb9-4b11-b9b9-ccb6a4f892b1" />
+
+> Or in this we can use only command.
 
 Alternatively, use the **CLI** method below.
 
@@ -351,6 +506,13 @@ R1(config)# interface gigabitEthernet 0/1
 R1(config-if)# shutdown
 R1(config-if)# end
 ````
+
+
+<img width="1141" height="572" alt="image" src="https://github.com/user-attachments/assets/46a036b4-e77c-4638-a57a-4cb8f63ad6a5" />
+
+
+Now it shwo this after we shutdown it.
+
 
 **Immediately test connectivity on PC-B**:
 ````cmd
@@ -366,6 +528,14 @@ ping 209.165.200.226
 R3# show standby brief
 R3# show standby
 ````
+**Output:**
+````
+
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Gig0/0      1    100   Active   local           unknown         192.168.1.254
+````
 
 
 
@@ -378,6 +548,9 @@ R3# show standby
 Restore the physical connection.
 Reconnect the original cable between R1 and S1 if we deleted it.
 
+> **Note**: In above I used commadn to shutdown it, so I want to reconnect it back.
+
+
 If we used the CLI method:
 ````
 R1# configure terminal
@@ -386,6 +559,10 @@ R1(config-if)# no shutdown
 R1(config-if)# end
 ````
 
+<img width="1192" height="661" alt="image" src="https://github.com/user-attachments/assets/47894310-2e64-4aa0-bbfb-d2f59d77cff5" />
+
+
+Now it working all.
 
 **Verify HSRP status again**:
 
@@ -407,20 +584,54 @@ R3# show standby brief
 On **PC-B**:
 ````cmd
 tracert 209.165.200.226
+````
+
+**Output:**
+````
+Tracing route to 209.165.200.226 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      192.168.1.3
+  2   *         0 ms      11 ms     10.1.1.2
+  3   0 ms      0 ms      0 ms      10.100.100.2
+  4   0 ms      11 ms     11 ms     209.165.200.226
+
+Trace complete.
+````
+
+````cmd
 ping 209.165.200.226
+````
+**Output:**
+````
+Pinging 209.165.200.226 with 32 bytes of data:
+
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
+Reply from 209.165.200.226: bytes=32 time=1ms TTL=125
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
+Reply from 209.165.200.226: bytes=32 time<1ms TTL=125
+
+Ping statistics for 209.165.200.226:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
 ````
 
 
+Now we completed to config and testing.
 
 
 
+----
+
+
+#### Now we completed to configure HSRP:
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/08690d4f-4bc1-4aba-a319-da472f113ca6" />
 
 
 
+Now we got full score.
 
 
 
-
-
-
-
+--------

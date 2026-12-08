@@ -619,6 +619,42 @@ Approximate round trip times in milli-seconds:
 
 Now we completed to config and testing.
 
+-----
+
+
+### HSRP Failover Process 
+
+````mermaid
+sequenceDiagram
+    participant PC as PC-A / PC-B
+    participant R1 as R1 - Active
+    participant R3 as R3 - Standby
+
+    Note over PC: Default Gateway 192.168.1.254
+
+    R1->>R3: HSRP Hello
+    PC->>R1: Gateway Traffic
+
+    Note over R1: LAN Interface Failure
+
+    Note over R3: Active Router Hold Timer Expires
+
+    R3->>R3: Become Active
+    PC->>R3: Gateway Traffic
+
+    Note over PC,R3: Same Virtual IP and MAC
+
+    Note over R1: Interface Restored
+
+    R1->>R3: HSRP Coup - Higher Priority
+    R3->>R1: Resign Active Role
+
+    Note over R1: Active Router
+    Note over R3: Standby Router
+
+    PC->>R1: Gateway Traffic
+````
+
 
 
 ----
@@ -631,7 +667,5 @@ Now we completed to config and testing.
 
 
 Now we got full score.
-
-
 
 --------

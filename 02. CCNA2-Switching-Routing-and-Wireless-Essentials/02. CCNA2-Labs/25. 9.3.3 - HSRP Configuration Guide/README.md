@@ -155,34 +155,260 @@ tracert 209.165.200.226
 -------------
 
 
+### Part 2: Configure HSRP Active and Standby Routers
+
+
+#### Step 1: Configure HSRP on R1
+
+**R1** will become the preferred active router because its HSRP priority will be higher than **R3**'s priority.
+
+
+**Select the LAN interface on R1**:
+````
+R1> enable
+R1# configure terminal
+R1(config)# interface gigabitEthernet 0/1
+````
+
+
+**Configure HSRP Version 2**:
+````
+R1(config-if)# standby version 2
+````
+
+**Configure the HSRP virtual IP address**:
+````
+R1(config-if)# standby 1 ip 192.168.1.254
+````
+
+**Configure HSRP priority**:
+````
+R1(config-if)# standby 1 priority 150
+````
+
+> HSRP uses a higher priority value to determine the preferred active router.
+
+
+**Enable HSRP preemption**:
+````
+R1(config-if)# standby 1 preempt
+R1(config-if)# exit
+R1(config)# end
+R1# write memory
+````
+
+> Preemption allows R1 to reclaim the Active role after recovering from a failure.
+
+
+---
+
+
+#### Step 2: Configure HSRP on R3.
+> R3 will operate as the Standby Router and take over the virtual gateway if R1 becomes unavailable.
+
+
+**Select the LAN interface on R3**:
+````
+R3> enable
+R3# configure terminal
+R3(config)# interface gigabitEthernet 0/0
+````
+
+
+**Configure HSRP version and virtual IP address**:
+````
+R3(config-if)# standby version 2
+R3(config-if)# standby 1 ip 192.168.1.254
+R3(config-if)# exit
+R3(config)# end
+R3# write memory
+````
+
+
+---
+
+
+#### Step 3: Verify HSRP Configuration.
+
+
+##### Verify HSRP on R1 and R3
+On **R1**:
+````
+R1# show standby
+````
+
+
+On **R3**:
+````
+R3# show standby
+````
+
+
+
+##### Verify the HSRP summary:
+
+On both routers:
+````
+show standby brief
+````
+
+
+
+##### Change the default gateway address for PC-A, PC-B, S1 and S3.
+
+
+**Configure PC-A**:
+
+Go to **PC-A** → **Desktop** → **IP Configuration** → **Static**:
+
+| Field | Value |
+| :--- | :--- |
+| **IPv4 Address** | 192.168.1.101 |
+| **Subnet Mask** | 255.255.255.0 |
+| **Default Gateway** | 192.168.1.254 |
+
+
+
+**Configure PC-B**
+
+Go to **PC-B** → **Desktop** → **IP Configuration** → **Static**:
+
+
+| Field | Value |
+| :--- | :--- |
+| **IPv4 Address** | 192.168.1.103 |
+| **Subnet Mask** | 255.255.255.0 |
+| **Default Gateway** | 192.168.1.254 |
+
+
+**Configure S1 default gateway**:
+````
+S1> enable
+S1# configure terminal
+S1(config)# ip default-gateway 192.168.1.254
+S1(config)# end
+S1# write memory
+````
+
+
+
+**Configure S3 default gateway**:
+````
+S3> enable
+S3# configure terminal
+S3(config)# ip default-gateway 192.168.1.254
+S3(config)# end
+S3# write memory
+````
 
 
 
 
+##### Verify the new default gateway.
+On **PC-A** and **PC-B**:
+````cmd
+ipconfig /all
+ping 192.168.1.254
+ping 209.165.200.226
+tracert 209.165.200.226
+````
 
 
 
 
+-------
+
+
+
+### Part 3: Observe HSRP Operation
+
+
+#### Step 1: Make the active router become unavailable.
+
+
+First, establish the normal traffic path before disconnecting **R1**.
+
+
+On **PC-B**:
+````cmd
+tracert 209.165.200.226
+````
+
+
+
+#### Step 2: Break the link to R1.
+
+**Disconnect R1 from S1**:
+
+Use the Delete tool to remove the cable between **R1** and **S1**.
+
+Alternatively, use the **CLI** method below.
+
+On **R1**:
+````
+R1# configure terminal
+R1(config)# interface gigabitEthernet 0/1
+R1(config-if)# shutdown
+R1(config-if)# end
+````
+
+**Immediately test connectivity on PC-B**:
+````cmd
+tracert 209.165.200.226
+ping 209.165.200.226
+````
+
+> Some packets may time out while HSRP detects the failure and changes the active router.
+
+
+**Verify HSRP on R3**:
+````
+R3# show standby brief
+R3# show standby
+````
+
+
+
+---
+
+
+
+#### Step 3: Restore the link to R1.
+
+Restore the physical connection.
+Reconnect the original cable between R1 and S1 if we deleted it.
+
+If we used the CLI method:
+````
+R1# configure terminal
+R1(config)# interface gigabitEthernet 0/1
+R1(config-if)# no shutdown
+R1(config-if)# end
+````
+
+
+**Verify HSRP status again**:
+
+On **R1**:
+````
+R1# show standby brief
+````
+
+On **R3**:
+````
+R3# show standby brief
+````
 
 
 
 
+**Verify the traffic path**:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+On **PC-B**:
+````cmd
+tracert 209.165.200.226
+ping 209.165.200.226
+````
 
 
 

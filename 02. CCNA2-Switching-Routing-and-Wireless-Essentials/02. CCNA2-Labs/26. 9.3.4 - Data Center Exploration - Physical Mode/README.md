@@ -92,6 +92,19 @@ Edge_Router# show running-config
 
 - **How is Data Center 1 connected to Data Center 2?**
 
+<img width="1242" height="717" alt="image" src="https://github.com/user-attachments/assets/078f070f-973e-4fbf-a2ef-f1dc84f7f80d" />
+
+
+<img width="1235" height="707" alt="image" src="https://github.com/user-attachments/assets/c0f2e349-b743-46ff-a2c0-e4c1b0bb80b6" />
+
+
+<img width="1252" height="716" alt="image" src="https://github.com/user-attachments/assets/3652c933-0910-4209-bcae-3eb45c605194" />
+
+
+<img width="1261" height="860" alt="image" src="https://github.com/user-attachments/assets/fd40d3b8-f05a-4fba-9427-395b7fddac78" />
+
+
+
 **Answer**: Through redundant fiber-optic connections between the data center routers.
 
 | Toronto     | Seattle     |
@@ -99,19 +112,21 @@ Edge_Router# show running-config
 | DC1A_Router | DC2A_Router |
 | DC1B_Router | DC2B_Router |
 
-- **How are the devices in Data Center 1 physically organized?**
 
-**Answer**: Devices are installed in standardized equipment racks containing switches, routers and servers. Rack_0 contains the central networking equipment, while the other racks contain server equipment and access switches.
+**How are the devices in Data Center 1 physically organized?**
 
-
-- **Does the Data Center 2 equipment layout differ from Data Center 1?**
-
-**Answer**: No. Both data centers follow the same general equipment organization and redundancy design.
+- **Answer**: Devices are installed in standardized equipment racks containing switches, routers and servers. Rack_0 contains the central networking equipment, while the other racks contain server equipment and access switches.
 
 
-- **Why is the physical organization of the data center devices important?**
+**Does the Data Center 2 equipment layout differ from Data Center 1?**
 
-**Answer**: An organized physical layout simplifies cable management, maintenance, troubleshooting, equipment replacement and future expansion.
+- **Answer**: No. Both data centers follow the same general equipment organization and redundancy design.
+
+
+
+**Why is the physical organization of the data center devices important?**
+
+- **Answer**: An organized physical layout simplifies cable management, maintenance, troubleshooting, equipment replacement and future expansion.
 
 
 
@@ -127,6 +142,514 @@ Edge_Router# show running-config
 Device names identify their location, rack number and function:
 
 <img width="1024" height="550" alt="download" src="https://github.com/user-attachments/assets/ea373456-89ed-4e33-8dde-f0777d7b47d1" />
+
+
+| Device Name     | Meaning                         |
+| --------------- | ------------------------------- |
+| `DC1-R5S1`      | Data Center 1, Rack 5, Server 1 |
+| `DC1-R5S6`      | Data Center 1, Rack 5, Server 6 |
+| `DC1R5_SwitchA` | Data Center 1, Rack 5, Switch A |
+| `DC1R5_SwitchB` | Data Center 1, Rack 5, Switch B |
+| `DC2-R5S1`      | Data Center 2, Rack 5, Server 1 |
+
+---
+
+
+
+#### Step 3: Explore data center redundant Layer 2 technology.
+
+
+##### Examine the switches in Rack_0.
+Navigate to **Toronto** → **Data Center 1** → **Data Center 1 Server Room** → **Rack_0**:
+
+Open the **CLI** of:
+- **DC1 R0 Switch A**
+- **DC1 R0 Switch B**
+
+
+
+**On DC1 R0 Switch A:**
+
+<img width="1261" height="862" alt="image" src="https://github.com/user-attachments/assets/6ba963ac-9196-4373-8ceb-f8dab34664bf" />
+
+Then type:
+````
+DC1R0_SwitchA> enable
+DC1R0_SwitchA# show etherchannel summary
+DC1R0_SwitchA# show etherchannel
+DC1R0_SwitchA# show interfaces port-channel 1
+DC1R0_SwitchA# show interfaces trunk
+````
+
+
+
+
+
+**On DC1 R0 Switch B:**
+````
+DC1R0_SwitchB> enable
+DC1R0_SwitchB# show etherchannel summary
+DC1R0_SwitchB# show etherchannel
+DC1R0_SwitchB# show interfaces port-channel 1
+DC1R0_SwitchB# show interfaces trunk
+````
+
+In this we can check and can identify with our question below.
+
+
+**What technology is used to provide redundancy and stability?**
+
+- **Answer**: EtherChannel using LACP (Link Aggregation Control Protocol).
+
+
+
+**What is the purpose of this technology?**
+
+- **Answer**: EtherChannel combines multiple physical Ethernet connections into one logical interface to increase aggregate bandwidth and provide link redundancy.
+
+
+
+**What is the total bandwidth over Port-channel1?**
+
+- **Answer**: 200 Mbps aggregate bandwidth.
+
+<img width="662" height="437" alt="image" src="https://github.com/user-attachments/assets/e235ad0a-86d8-4d60-b80f-8e416670e97e" />
+
+
+
+**What will happen if FastEthernet 0/1 on DC1 R0 Switch A fails?**
+
+- **Answer**: Port-channel1 should remain operational through FastEthernet0/2. The aggregate capacity will decrease to 100 Mbps.
+
+EtherChannel redundancy demonstration:
+
+**Fa0/1 operational:**
+
+<img width="300" height="137" alt="download" src="https://github.com/user-attachments/assets/0ebbea90-0235-4742-8769-c50d5a5f400b" />
+
+
+
+**Fa0/2 operational:**
+
+<img width="300" height="137" alt="download" src="https://github.com/user-attachments/assets/eac579c6-270b-4d77-981c-65d587cc2b5c" />
+
+
+
+
+----
+
+
+
+
+#### Step 4: Explore data center redundant Layer 3 technology
+
+
+**Examine DC1A_Router and DC1B_Router:**
+
+Open the **CLI** of both routers in **Rack_0**:
+
+On DC1A_Router:
+````
+DC1A_Router> enable
+DC1A_Router# show standby
+DC1A_Router# show standby brief
+DC1A_Router# show ip interface brief
+````
+
+<img width="1261" height="866" alt="image" src="https://github.com/user-attachments/assets/d8569d14-148f-445e-85c4-def822c290ca" />
+
+
+<img width="686" height="606" alt="image" src="https://github.com/user-attachments/assets/1f54f06e-6912-4812-ad53-fed8374dd7ec" />
+
+
+On **DC1B_Router**:
+````
+DC1B_Router> enable
+DC1B_Router# show standby
+DC1B_Router# show standby brief
+DC1B_Router# show ip interface brief
+````
+
+
+**What technology is used to provide redundancy and stability?**
+
+- **Answer**: HSRP (Hot Standby Router Protocol).
+
+
+**What is the purpose of this technology?**
+
+- **Answer**: HSRP provides a redundant virtual default gateway. If the active router becomes unavailable, the standby router can assume its role.
+
+
+**Which router and interface will be used as the default gateway for the 172.16.0.0/16 network and why?**
+
+- **Answer**: DC1A_Router, FastEthernet0/0, because its HSRP priority of 100 is higher than DC1B_Router's priority of 50. Virtual gateway: ``172.16.0.254``.
+
+
+
+**Which router and interface will be used as the default gateway for the 10.16.0.0/16 network and why?**
+
+- **Answer**: DC1B_Router, FastEthernet1/0, because its HSRP priority of 100 is higher than DC1A_Router's priority of 50. Virtual gateway: 10.16.0.254
+
+
+
+-----
+
+
+### Part 2: Create a Plan for Expanding the Current Data Center
+
+#### Step 1: Determine what equipment is required to add one new rack of equipment to both Data Center 1 and Data Center 2.
+
+
+**What new switches are required? How should they be connected? What should their names be?**
+
+- The new ``Rack_5`` requires the following equipment:
+
+| Equipment      | Model                   | Quantity |
+| -------------- | ----------------------- | -------- |
+| Switch         | Cisco 2960-24TT         | 2        |
+| Server         | Server-PT               | 6        |
+| Additional NIC | PT-HOST-NM-1CFE         | 6        |
+| Ethernet cable | Copper Straight-Through | 16       |
+
+
+
+**Switch naming table**:
+
+| Display Name        | CLI Hostname    |
+| ------------------- | --------------- |
+| DC1 Rack 5 Switch A | `DC1R5_SwitchA` |
+| DC1 Rack 5 Switch B | `DC1R5_SwitchB` |
+
+
+
+**Rack_5 planned topology:**
+
+<img width="1024" height="550" alt="download" src="https://github.com/user-attachments/assets/807061a4-2dd2-4403-844a-1b392c1557e9" />
+
+
+
+**b. How are the R5 switches connected to the R0 switches?**
+
+| Rack_5 Switch | Interface | Master Switch   | Interface |
+| ------------- | --------- | --------------- | --------- |
+| Switch A      | Fa0/1     | Master Switch A | Fa0/23    |
+| Switch A      | Fa0/2     | Master Switch A | Fa0/24    |
+| Switch B      | Fa0/1     | Master Switch B | Fa0/23    |
+| Switch B      | Fa0/2     | Master Switch B | Fa0/24    |
+
+
+**EtherChannel Configuration Table**
+
+| Device            | Interfaces | Channel | Protocol | Mode    |
+| ----------------- | ---------- | ------- | -------- | ------- |
+| DC1_MasterSwitchA | Fa0/23–24  | Po6     | LACP     | Active  |
+| DC1R5_SwitchA     | Fa0/1–2    | Po1     | LACP     | Passive |
+| DC1_MasterSwitchB | Fa0/23–24  | Po6     | LACP     | Active  |
+| DC1R5_SwitchB     | Fa0/1–2    | Po1     | LACP     | Passive |
+
+All uplinks use static trunk mode with native VLAN 99, as specified in the lab instructions.
+
+**Important:** Port-channel numbers do not have to match between switches. Po6 on a master switch can successfully negotiate with Po1 on a rack switch.
+
+
+
+**How many servers should be added to Rack_5? How should they be configured and with what addresses?**
+
+Six servers must be installed. Each server requires two FastEthernet interfaces.
+
+| Server              | FastEthernet0 | FastEthernet1 |
+| ------------------- | ------------- | ------------- |
+| DC1-R5S1            | 172.16.51.1   | 10.16.51.1    |
+| DC1-R5S2            | 172.16.52.1   | 10.16.52.1    |
+| DC1-R5S3            | 172.16.53.1   | 10.16.53.1    |
+| DC1-R5S4            | 172.16.54.1   | 10.16.54.1    |
+| DC1-R5S5            | 172.16.55.1   | 10.16.55.1    |
+| DC1-R5S6            | 172.16.56.1   | 10.16.56.1    |
+| **Subnet Mask**     | 255.255.0.0   | 255.255.0.0   |
+| **Default Gateway** | 172.16.0.254  | 10.16.0.254   |
+| **DNS Server**      | 172.16.1.1    | 10.16.1.1     |
+
+All server interfaces use the `/16` subnet mask.
+
+**How should the servers be connected to the network?**
+
+| Server   | Server Fa0 → Switch A | Server Fa1 → Switch B |
+| -------- | --------------------- | --------------------- |
+| DC1-R5S1 | Fa0/13                | Fa0/13                |
+| DC1-R5S2 | Fa0/15                | Fa0/15                |
+| DC1-R5S3 | Fa0/17                | Fa0/17                |
+| DC1-R5S4 | Fa0/19                | Fa0/19                |
+| DC1-R5S5 | Fa0/21                | Fa0/21                |
+| DC1-R5S6 | Fa0/23                | Fa0/23                |
+
+All connections use **Copper Straight-Through** cables.
+
+The IP addressing and odd-numbered access port assignments follow the existing rack convention described in your supplied solution.
+
+**How would the above information change for adding a new rack to DC2?**
+
+The hardware and cabling pattern remain the same, but the device names and IP networks change.
+
+| Setting           | DC1 — Toronto | DC2 — Seattle |
+| ----------------- | ------------- | ------------- |
+| Server Naming     | DC1-R5S1–6    | DC2-R5S1–6    |
+| Network A         | 172.16.0.0/16 | 172.30.0.0/16 |
+| Network B         | 10.16.0.0/16  | 10.30.0.0/16  |
+| Network A Gateway | 172.16.0.254  | 172.30.0.254  |
+| Network B Gateway | 10.16.0.254   | 10.30.0.254   |
+| First Server Fa0  | 172.16.51.1   | 172.30.51.1   |
+| First Server Fa1  | 10.16.51.1    | 10.30.51.1    |
+
+**Note:** You do not need to install equipment in DC2 for this activity. Only the expansion of DC1 is required in Part 3.
+
+The addressing and port assignments above are preserved from your supplied content, with the common server settings added for easier configuration.
+
+
+
+------
+
+
+### Part 3: Configure the Data Center Devices to Expand the Data Center Capacity
+
+
+#### Step 1: Install the required equipment in Rack_5 
+
+##### Navigate to Rack_5
+In Physical Mode, navigate to:
+````
+Toronto
+└── Data Center 1
+    └── Data Center 1 Server Room
+        ├── Rack_0
+        ├── Rack_1
+        ├── Rack_2
+        ├── Rack_3
+        ├── Rack_4
+        └── Rack_5
+````
+
+
+##### Install two Cisco 2960 switches
+
+<img width="1262" height="857" alt="image" src="https://github.com/user-attachments/assets/b6a82dd9-51a0-400d-b5ac-97fe39ca673d" />
+
+
+
+<img width="1261" height="857" alt="image" src="https://github.com/user-attachments/assets/39d574ae-2a83-487f-b130-eec78f99a6fb" />
+
+
+
+<img width="1251" height="852" alt="image" src="https://github.com/user-attachments/assets/e53e3756-5577-4c9b-a0ff-2781553b2ef4" />
+
+
+
+<img width="1255" height="860" alt="image" src="https://github.com/user-attachments/assets/df39a924-7ba6-4e98-9b94-0f723a3ca6d4" />
+
+
+
+#### Step 2: Configure IP addressing for the servers in Rack_5.
+
+##### Install six servers
+
+Select **End Devices** → **Server**
+
+Drag six servers below the switches:
+
+<img width="1505" height="861" alt="image" src="https://github.com/user-attachments/assets/bdfb90fc-5c27-4d56-af1f-ac926ce3f435" />
+
+
+Now we see this:
+
+<img width="1515" height="862" alt="image" src="https://github.com/user-attachments/assets/bf28d2fb-e1c5-4c7e-96e4-f1e716de1c4c" />
+
+
+##### Install the second FastEthernet interface
+
+
+
+In this we will config:
+
+| Server   | Interface | IP Address  | Subnet Mask | Default Gateway | DNS Address |
+| -------- | --------- | ----------- | ----------- | --------------- | ----------- |
+| DC1-R5S1 | Fa0       | 172.16.51.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S1 | Fa1       | 10.16.51.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S2 | Fa0       | 172.16.52.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S2 | Fa1       | 10.16.52.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S3 | Fa0       | 172.16.53.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S3 | Fa1       | 10.16.53.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S4 | Fa0       | 172.16.54.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S4 | Fa1       | 10.16.54.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S5 | Fa0       | 172.16.55.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S5 | Fa1       | 10.16.55.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S6 | Fa0       | 172.16.56.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S6 | Fa1       | 10.16.56.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+
+**Note:** All six servers use the same subnet mask, default gateway and DNS server for their respective interfaces. Only the IP addresses change.
+
+Then click on first server:
+
+<img width="1515" height="866" alt="image" src="https://github.com/user-attachments/assets/f7b9e5c0-d737-4f9f-b951-f87010adb7e7" />
+
+
+
+<img width="967" height="1005" alt="image" src="https://github.com/user-attachments/assets/042570fb-c49a-4e7d-b2c1-f177f4211e82" />
+
+
+
+
+<img width="972" height="580" alt="image" src="https://github.com/user-attachments/assets/3102da77-3dd1-4047-ba04-d5976c927298" />
+
+
+Then name it:
+````
+DC1-R5S1
+````
+
+<img width="972" height="712" alt="image" src="https://github.com/user-attachments/assets/9c43f0e5-ab73-4232-adc1-7d67e41e832b" />
+
+
+<img width="970" height="677" alt="image" src="https://github.com/user-attachments/assets/921b858f-dd00-4866-8826-a221a7c892f9" />
+
+
+Then change to `FastEthernet1`:
+
+<img width="983" height="665" alt="image" src="https://github.com/user-attachments/assets/e666af39-55be-42f1-a109-27b5ec559710" />
+
+
+Then rtepeat it like table in above.
+
+| Server   | Interface | IP Address  | Subnet Mask | Default Gateway | DNS Address |
+| -------- | --------- | ----------- | ----------- | --------------- | ----------- |
+| DC1-R5S1 | Fa0       | 172.16.51.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S1 | Fa1       | 10.16.51.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S2 | Fa0       | 172.16.52.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S2 | Fa1       | 10.16.52.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S3 | Fa0       | 172.16.53.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S3 | Fa1       | 10.16.53.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S4 | Fa0       | 172.16.54.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S4 | Fa1       | 10.16.54.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S5 | Fa0       | 172.16.55.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S5 | Fa1       | 10.16.55.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S6 | Fa0       | 172.16.56.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S6 | Fa1       | 10.16.56.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+
+**Note:** All six servers use the same subnet mask, default gateway and DNS server for their respective interfaces. Only the IP addresses change.
+
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/d162c25d-4de4-41a8-aba7-d9492de7ed49" />
+
+
+
+Now in this I completed to configure it, so in this I got ``21`` point.
+
+
+
+##### Config in each FastEthernet
+
+| Server   | Interface | IP Address  | Subnet Mask | Default Gateway | DNS Address |
+| -------- | --------- | ----------- | ----------- | --------------- | ----------- |
+| DC1-R5S1 | Fa0       | 172.16.51.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S1 | Fa1       | 10.16.51.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S2 | Fa0       | 172.16.52.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S2 | Fa1       | 10.16.52.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S3 | Fa0       | 172.16.53.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S3 | Fa1       | 10.16.53.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S4 | Fa0       | 172.16.54.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S4 | Fa1       | 10.16.54.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S5 | Fa0       | 172.16.55.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S5 | Fa1       | 10.16.55.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+| DC1-R5S6 | Fa0       | 172.16.56.1 | 255.255.0.0 | 172.16.0.254    | 172.16.1.1  |
+| DC1-R5S6 | Fa1       | 10.16.56.1  | 255.255.0.0 | 10.16.0.254     | 10.16.1.1   |
+
+
+In this click on **DC1-R5S1**:
+
+<img width="977" height="548" alt="image" src="https://github.com/user-attachments/assets/cca11d23-c5f5-4a1c-bd60-b7d4dba79189" />
+
+
+Now we see this.
+
+
+Then go to **FastEtthernet1**:
+
+
+
+
+Then repeat it all six.
+
+
+
+
+----
+
+
+
+
+#### Step 3: Configure the display name and hostname for the switches in Rack_5
+
+Configure **Switch A**.
+
+Click the first **switch** → **Config** → **Global Settings**:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

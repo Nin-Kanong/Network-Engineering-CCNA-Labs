@@ -126,7 +126,7 @@ Edge_Router# show running-config
 
 Device names identify their location, rack number and function:
 
-<img width="300" height="101" alt="download" src="https://github.com/user-attachments/assets/ea373456-89ed-4e33-8dde-f0777d7b47d1" />
+<img width="1024" height="550" alt="download" src="https://github.com/user-attachments/assets/ea373456-89ed-4e33-8dde-f0777d7b47d1" />
 
 
 

@@ -237,7 +237,7 @@ SW-1# write memory
 
 **SW-1 Port Security Layout:**
 
-<img width="300" height="128" alt="download" src="https://github.com/user-attachments/assets/1c306c52-d605-42b4-82cf-60f52e9e7718" />
+<img width="1024" height="550" alt="download" src="https://github.com/user-attachments/assets/1c306c52-d605-42b4-82cf-60f52e9e7718" />
 
 
 
@@ -397,7 +397,7 @@ DHCP Snooping protects the network against unauthorized DHCP servers and helps l
 
 A trusted port can receive DHCP server messages, while an untrusted port blocks unauthorized DHCP server messages when snooping is active for that VLAN.
 
-<img width="208" height="150" alt="download" src="https://github.com/user-attachments/assets/9165a6b5-e48b-4230-8605-536889426162" />
+<img width="1024" height="550" alt="download" src="https://github.com/user-attachments/assets/9165a6b5-e48b-4230-8605-536889426162" />
 
 
 

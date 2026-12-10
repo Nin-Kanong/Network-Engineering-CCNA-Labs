@@ -757,4 +757,12 @@ ipconfig /all
 ````
 
 
+Now we completed to configure.
+
+--------
+
+
+<img width="1024" height="700" alt="image" src="https://github.com/user-attachments/assets/64e53098-7c96-430e-87f1-bb063320894e" />
+
+
 --------------------------------

@@ -12,7 +12,6 @@
   - [IP Addressing Table](#ip-addressing-table)
   - [DHCP Pool Configuration Table](#dhcp-pool-configuration-table)
   - [Connect the Physical Devices](#connect-the-physical-devices)
-    - [Cable Type: Copper Straight-Through](#cable-type-copper-straight-through)
 
 - [2. Connect to Cisco Devices Using PuTTY](#2-connect-to-cisco-devices-using-putty)
   - [Step 1: Connect the Console Cable](#step-1-connect-the-console-cable)
@@ -51,12 +50,7 @@
 
 - [6. Verify DHCP Server on Router R1](#6-verify-dhcp-server-on-router-r1)
   - [Verify on Router](#verify-on-router)
-    - [Step 1: Verify Router Interfaces](#step-1-verify-router-interfaces)
-    - [Step 2: Verify DHCP Pool](#step-2-verify-dhcp-pool)
-    - [Step 3: Verify Assigned IP Addresses](#step-3-verify-assigned-ip-addresses)
   - [Verify on Each Switch](#verify-on-each-switch)
-    - [On SW1](#on-sw1)
-    - [On SW2](#on-sw2)
 
 - [7. Configure Windows PC1 and PC2](#7-configure-windows-pc1-and-pc2)
   - [Step 2: Open Ethernet Properties](#step-2-open-ethernet-properties)

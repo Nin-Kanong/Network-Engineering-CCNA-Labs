@@ -425,6 +425,19 @@ ping 10.10.10.10
 
 Now we completed the Lab.
 
+-----
+
+
+
+#### Now we completed the Lab:
+
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/3c5974ec-1586-4770-ab35-bb0432234b2b" />
+
+
+
+
+Now we got full score.
 
 
 --------------------------

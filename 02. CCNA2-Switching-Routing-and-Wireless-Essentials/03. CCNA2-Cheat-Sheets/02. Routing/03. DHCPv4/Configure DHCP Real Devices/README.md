@@ -4,6 +4,67 @@
 
 ---
 
+## Table of Contents
+
+- [1. Preparation Devices](#1-preparation-devices)
+  - [Cisco Devices](#cisco-devices)
+  - [Network Topology](#network-topology)
+  - [IP Addressing Table](#ip-addressing-table)
+  - [DHCP Pool Configuration Table](#dhcp-pool-configuration-table)
+  - [Connect the Physical Devices](#connect-the-physical-devices)
+    - [Cable Type: Copper Straight-Through](#cable-type-copper-straight-through)
+
+- [2. Connect to Cisco Devices Using PuTTY](#2-connect-to-cisco-devices-using-putty)
+  - [Step 1: Connect the Console Cable](#step-1-connect-the-console-cable)
+  - [Step 2: Check the COM Port](#step-2-check-the-com-port)
+  - [Step 3: Configure PuTTY](#step-3-configure-putty)
+  - [Verify Devices Before Configuration](#verify-devices-before-configuration)
+  - [On Router R1](#on-router-r1)
+
+- [3. Configure DHCP Server on Router R1](#3-configure-dhcp-server-on-router-r1)
+  - [Step 1: Basic Configuration](#step-1-basic-configuration)
+  - [Step 2: Configure FastEthernet0/0 for LAN 1](#step-2-configure-fastethernet00-for-lan-1)
+  - [Step 3: Configure FastEthernet0/1 for LAN 2](#step-3-configure-fastethernet01-for-lan-2)
+  - [Step 4: Configure DHCP Excluded Addresses](#step-4-configure-dhcp-excluded-addresses)
+  - [Step 5: Create DHCP Pool LAN1](#step-5-create-dhcp-pool-lan1)
+  - [Step 6: Create DHCP Pool LAN2](#step-6-create-dhcp-pool-lan2)
+  - [Step 7: Save Configuration](#step-7-save-configuration)
+
+- [4. Configure Switch SW1](#4-configure-switch-sw1)
+  - [Step 1: Basic Configuration](#step-1-basic-configuration-1)
+  - [Step 2: Create VLAN 10](#step-2-create-vlan-10)
+  - [Step 3: Configure Interface Connecting to Router](#step-3-configure-interface-connecting-to-router)
+  - [Step 4: Configure Interface Connecting to PC1](#step-4-configure-interface-connecting-to-pc1)
+  - [Step 5: Configure Management IP Address](#step-5-configure-management-ip-address)
+  - [Step 6: Configure Default Gateway](#step-6-configure-default-gateway)
+  - [Step 7: Save Configuration](#step-7-save-configuration-1)
+
+- [5. Configure Switch SW2](#5-configure-switch-sw2)
+  - [Step 1: Basic Configuration](#step-1-basic-configuration-2)
+  - [Step 2: Create VLAN 20](#step-2-create-vlan-20)
+  - [Step 3: Configure Interface Connecting to Router](#step-3-configure-interface-connecting-to-router-1)
+  - [Step 4: Configure Interface Connecting to PC2](#step-4-configure-interface-connecting-to-pc2)
+  - [Step 5: Configure Management IP Address](#step-5-configure-management-ip-address-1)
+  - [Step 6: Configure Default Gateway](#step-6-configure-default-gateway-1)
+  - [Step 7: Save Configuration](#step-7-save-configuration-2)
+  - [Configuration Summary](#configuration-summary)
+
+- [6. Verify DHCP Server on Router R1](#6-verify-dhcp-server-on-router-r1)
+  - [Verify on Router](#verify-on-router)
+    - [Step 1: Verify Router Interfaces](#step-1-verify-router-interfaces)
+    - [Step 2: Verify DHCP Pool](#step-2-verify-dhcp-pool)
+    - [Step 3: Verify Assigned IP Addresses](#step-3-verify-assigned-ip-addresses)
+  - [Verify on Each Switch](#verify-on-each-switch)
+    - [On SW1](#on-sw1)
+    - [On SW2](#on-sw2)
+
+- [7. Configure Windows PC1 and PC2](#7-configure-windows-pc1-and-pc2)
+  - [Step 2: Open Ethernet Properties](#step-2-open-ethernet-properties)
+  - [Check on Our Computer](#check-on-our-computer)
+  - [Obtain IP Addresses Automatically](#obtain-ip-addresses-automatically)
+ 
+
+----
 
 ## 1. Preparation Devices
 

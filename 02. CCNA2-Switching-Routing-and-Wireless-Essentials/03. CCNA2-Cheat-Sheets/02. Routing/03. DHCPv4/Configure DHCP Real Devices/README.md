@@ -18,7 +18,6 @@
   - [Step 2: Check the COM Port](#step-2-check-the-com-port)
   - [Step 3: Configure PuTTY](#step-3-configure-putty)
   - [Verify Devices Before Configuration](#verify-devices-before-configuration)
-  - [On Router R1](#on-router-r1)
 
 - [3. Configure DHCP Server on Router R1](#3-configure-dhcp-server-on-router-r1)
   - [Step 1: Basic Configuration](#step-1-basic-configuration)
@@ -49,13 +48,8 @@
   - [Configuration Summary](#configuration-summary)
 
 - [6. Verify DHCP Server on Router R1](#6-verify-dhcp-server-on-router-r1)
-  - [Verify on Router](#verify-on-router)
-  - [Verify on Each Switch](#verify-on-each-switch)
 
 - [7. Configure Windows PC1 and PC2](#7-configure-windows-pc1-and-pc2)
-  - [Step 2: Open Ethernet Properties](#step-2-open-ethernet-properties)
-  - [Check on Our Computer](#check-on-our-computer)
-  - [Obtain IP Addresses Automatically](#obtain-ip-addresses-automatically)
  
 
 ----

@@ -28,6 +28,57 @@ The labs focus on building practical networking skills using **Cisco Packet Trac
 ---
 
 
+## Network Engineering Architecture Diagram
+
+````mermaid
+
+flowchart TD
+    A["Cisco CCNA<br/>Network Engineering Labs"]
+
+    A --> B["01. CCNA 1<br/>Introduction to Networks"]
+    A --> C["02. CCNA 2<br/>Switching, Routing & Wireless Essentials"]
+    A --> D["03. CCNA 3<br/>Enterprise Networking, Security & Automation"]
+
+    B --> B1["Network Fundamentals"]
+    B --> B2["OSI & TCP/IP Models"]
+    B --> B3["IPv4, IPv6 & Subnetting"]
+    B --> B4["Ethernet & Basic Configuration"]
+
+    C --> C1["VLANs & Inter-VLAN Routing"]
+    C --> C2["STP & EtherChannel"]
+    C --> C3["DHCP & Static Routing"]
+    C --> C4["Wireless LAN & Switch Security"]
+
+    D --> D1["OSPF & Enterprise Networking"]
+    D --> D2["ACLs, NAT & WAN"]
+    D --> D3["Network Security"]
+    D --> D4["Network Automation"]
+
+    B1 --> E["Hands-on Network Labs"]
+    C1 --> E
+    D1 --> E
+
+    E --> F["Cisco Packet Tracer & Physical Devices"]
+    F --> G["Configure & Troubleshoot"]
+    G --> H["Verify & Document on GitHub"]
+
+    classDef main fill:#1e40af,stroke:#60a5fa,color:#ffffff
+    classDef module fill:#164e63,stroke:#22d3ee,color:#ffffff
+    classDef topic fill:#f1f5f9,stroke:#94a3b8,color:#0f172a
+    classDef practice fill:#166534,stroke:#4ade80,color:#ffffff
+
+    class A main
+    class B,C,D module
+    class B1,B2,B3,B4,C1,C2,C3,C4,D1,D2,D3,D4 topic
+    class E,F,G,H practice
+
+````
+
+
+
+
+----
+
 ## CCNA Learning Modules
 
 | Module | Description |

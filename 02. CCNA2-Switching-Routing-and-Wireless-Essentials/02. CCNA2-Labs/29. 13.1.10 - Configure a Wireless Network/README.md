@@ -642,7 +642,8 @@ Now we completed the lab.
 
 #### Now we got successful to completed the Lab:
 
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/894f4864-54ba-4aa8-bc8c-3483c1a9effa" />
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/008c8f97-76dd-43b2-aa58-400175d92056" />
 
 
 

@@ -5,8 +5,7 @@
  
 ### Lab Guide
 
-
-
+[13.5.1 Packet Tracer - WLAN Configuration.docx](https://github.com/user-attachments/files/36291057/13.5.1.Packet.Tracer.-.WLAN.Configuration.docx)
 
 
 
@@ -119,12 +118,6 @@ Under DHCP Server Settings:
 | Maximum Number of Users | `20`             |
 | Static DNS 1            | `10.100.100.252` |
 
-Then click **Save Settings**.
-
-<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/087ccdf9-6ec8-4b26-b4a6-48c51781da45" />
-
-
-
 ----
 
 
@@ -137,10 +130,12 @@ Under Internet Setup:
 
 Click **Save Settings** to apply the configuration.
 
-<img width="1917" height="1060" alt="image" src="https://github.com/user-attachments/assets/b5842007-e71d-443f-8509-7f5557b4051d" />
+
+<img width="1917" height="1050" alt="image" src="https://github.com/user-attachments/assets/39637114-3b1b-4d2c-af30-2f33443c1a98" />
 
 
-<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/5ec0022b-a3d3-484e-bb6f-1378522acc2a" />
+
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/1c36a0ce-7ff5-413f-93a3-752976d64e0a" />
 
 
 
@@ -470,8 +465,11 @@ Enable the scope and click **Apply**.
 <img width="1911" height="747" alt="image" src="https://github.com/user-attachments/assets/91a9a46a-6e0b-4132-9463-e379488b2898" />
 
 
-<img width="1917" height="697" alt="image" src="https://github.com/user-attachments/assets/acf85075-5e96-44fe-8a6d-46cb7ea9fb44" />
 
+<img width="1917" height="952" alt="image" src="https://github.com/user-attachments/assets/824a55bf-1420-4e93-9a42-d4c9919b9575" />
+
+
+Now we completed.
 
 
 ----
@@ -788,5 +786,13 @@ Now we got successful.
 --------
 
 
+#### Now we got successful to completed the lab:
 
 
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/a6510b26-8860-4a09-810a-7b93da84d2bf" />
+
+
+
+Now we got full score.
+
+--------------------

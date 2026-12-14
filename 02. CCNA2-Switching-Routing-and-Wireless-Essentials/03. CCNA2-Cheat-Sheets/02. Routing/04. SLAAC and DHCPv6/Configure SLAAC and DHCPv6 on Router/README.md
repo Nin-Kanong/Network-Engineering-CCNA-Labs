@@ -63,12 +63,12 @@ Use these consistent device names throughout your Packet Tracer lab.
 
 ### Final Topology
 
+<img width="1407" height="696" alt="image" src="https://github.com/user-attachments/assets/b6628449-a20d-4abd-92d9-0906dc823ef1" />
 
 
 
 
-
-Then start configure it:
+------
 
 
 

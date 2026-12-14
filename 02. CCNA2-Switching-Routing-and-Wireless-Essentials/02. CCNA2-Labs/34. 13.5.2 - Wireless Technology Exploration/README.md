@@ -10,7 +10,6 @@
 
 
 
-
 ---
 
 
@@ -161,7 +160,49 @@ ping 192.168.5.2
 
 The goal is to install an additional lightweight access point called LAP-B6 to provide wireless coverage in the Branch Office boardroom.
 
-#### Step 1: Install LAP-B6
+#### Step 1: Install a new LAP-PT device to provide coverage for the new boardroom
+
+<img width="1236" height="707" alt="image" src="https://github.com/user-attachments/assets/66d36417-ee0b-4fbd-a772-20ce464fe555" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

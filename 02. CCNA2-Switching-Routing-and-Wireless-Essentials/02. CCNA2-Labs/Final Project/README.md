@@ -326,227 +326,164 @@ The other two access points provide additional wireless coverage on Floor 2.
 
 flowchart TB
 
-    %% ==========================================
-    %% NETLAB COMPANY - MEDIUM OFFICE NETWORK
-    %% COMPLETE PHYSICAL NETWORK TOPOLOGY
-    %% ==========================================
+    %% =========================================
+    %% NETLAB COMPANY
+    %% ENTERPRISE NETWORK INFRASTRUCTURE
+    %% =========================================
 
-    subgraph ISP_NETWORK["SIMULATED ISP / INTERNET"]
+    %% -------- ISP / WAN --------
+    subgraph WAN["WAN / ISP INFRASTRUCTURE"]
         direction LR
-
-        ISP["NETLAB-ISP<br/>Cisco 2911 Router<br/>G0/0: 203.0.113.1/30<br/>G0/1: 198.51.100.1/24"]
-
-        WEB["ISP-WEB01<br/>Server-PT<br/>Fa0: 198.51.100.10/24<br/>External Website"]
+        ISP["NETLAB-ISP<br/>Cisco 2911<br/>G0/0: 203.0.113.1/30<br/>G0/1: 198.51.100.1/24"]
+        WEB["ISP-WEB01<br/>External Web Server<br/>198.51.100.10/24"]
+        ISP -->|"01 | Copper Straight-Through<br/>G0/1 ↔ Fa0"| WEB
     end
 
-    subgraph COMPANY_EDGE["NETLAB COMPANY - NETWORK EDGE"]
+    %% -------- OFFICE EDGE --------
+    subgraph EDGE["NETLAB COMPANY - NETWORK EDGE"]
+        direction TB
+        R1["NETLAB-R1<br/>Cisco 2911 Router<br/>Office WAN / LAN Gateway<br/>Inter-VLAN Routing"]
+    end
+
+    ISP <-->|"02 | Copper Straight-Through<br/>ISP G0/0 ↔ R1 G0/1<br/>203.0.113.0/30"| R1
+
+    %% -------- CENTRAL CORE --------
+    subgraph DATACENTER["NETLAB COMPANY - MAIN SERVER ROOM / CORE"]
         direction TB
 
-        R1["NETLAB-R1<br/>Cisco 2911 Router<br/>G0/1: WAN<br/>G0/0: LAN Trunk<br/>Inter-VLAN Routing"]
+        CORE["SW-CORE<br/>Cisco Catalyst 2960-24TT<br/>Central Core Switch"]
+
+        subgraph SERVERS["SERVER AND STORAGE ZONE - VLAN 60"]
+            direction LR
+            DHCP["NETLAB-SRV01<br/>DHCP / DNS<br/>10.10.10.194"]
+
+            INTRANET["NETLAB-SRV02<br/>Intranet / FTP<br/>10.10.10.195"]
+
+            NAS["NETLAB-NAS01<br/>Backup Storage Simulation<br/>10.10.10.196"]
+        end
+
+        subgraph PRINTING["NETWORK PRINTING - VLAN 90"]
+            direction LR
+            PRINTER["NETLAB-PRINTER01<br/>Network Printer<br/>10.10.10.210"]
+        end
     end
 
-    subgraph SERVER_ROOM["NETLAB COMPANY - SERVER ROOM"]
+    R1 <-->|"03 | Copper Straight-Through<br/>R1 G0/0 ↔ CORE Fa0/24<br/>802.1Q Router Trunk"| CORE
+
+    CORE <-->|"04 | Gigabit Uplink<br/>CORE Gi0/1 ↔ FLOOR1 Gi0/1<br/>802.1Q Trunk"| SW1
+
+    CORE <-->|"05 | Gigabit Uplink<br/>CORE Gi0/2 ↔ FLOOR2 Gi0/1<br/>802.1Q Trunk"| SW2
+
+    CORE -->|"06 | Copper Straight-Through<br/>Fa0/1 ↔ Fa0"| DHCP
+    CORE -->|"07 | Copper Straight-Through<br/>Fa0/2 ↔ Fa0"| INTRANET
+    CORE -->|"08 | Copper Straight-Through<br/>Fa0/3 ↔ Fa0"| NAS
+    CORE -->|"09 | Copper Straight-Through<br/>Fa0/4 ↔ Fa0"| PRINTER
+
+    %% -------- FLOOR 1 --------
+    subgraph FLOOR1["FLOOR 1 - BUSINESS OPERATIONS"]
         direction TB
 
-        CORE["SW-CORE<br/>Cisco 2960-24TT<br/>Core Network Switch"]
+        SW1["SW-FLOOR1<br/>Cisco Catalyst 2960-24TT<br/>Floor 1 Access Switch"]
 
-        subgraph SERVER_INFRASTRUCTURE["SERVER AND STORAGE INFRASTRUCTURE"]
+        subgraph ADMIN["ADMINISTRATION / HR - VLAN 10"]
             direction LR
+            A1["PC-ADMIN-01<br/>PC-PT"]
+            A2["PC-ADMIN-02<br/>PC-PT"]
+        end
 
-            SRV1["NETLAB-SRV01<br/>Server-PT<br/>DHCP / DNS<br/>10.10.10.194"]
+        subgraph FINANCE["FINANCE - VLAN 20"]
+            direction LR
+            F1["PC-FINANCE-01<br/>PC-PT"]
+            F2["PC-FINANCE-02<br/>PC-PT"]
+        end
 
-            SRV2["NETLAB-SRV02<br/>Server-PT<br/>Intranet / FTP<br/>10.10.10.195"]
+        subgraph SALES["SALES / CUSTOMER SUPPORT - VLAN 30"]
+            direction LR
+            S1["PC-SALES-01<br/>PC-PT"]
+            S2["PC-SALES-02<br/>PC-PT"]
+        end
 
-            NAS["NETLAB-NAS01<br/>Server-PT Simulation<br/>Backup Storage<br/>10.10.10.196"]
-
-            PRINTER["NETLAB-PRINTER01<br/>Printer-PT<br/>10.10.10.210"]
+        subgraph WIFI1["FLOOR 1 WIRELESS"]
+            direction LR
+            AP1["AP-STAFF-F1<br/>Staff Wi-Fi<br/>VLAN 70"]
+            AP2["AP-GUEST-F1<br/>Guest Wi-Fi<br/>VLAN 80"]
         end
     end
 
-    subgraph FLOOR1["FLOOR 1 - BUSINESS DEPARTMENTS"]
+    %% FLOOR 1 WIRED LINKS
+    SW1 -->|"10 | Copper Straight-Through<br/>Fa0/1 ↔ Fa0"| A1
+    SW1 -->|"11 | Copper Straight-Through<br/>Fa0/2 ↔ Fa0"| A2
+
+    SW1 -->|"12 | Copper Straight-Through<br/>Fa0/3 ↔ Fa0"| F1
+    SW1 -->|"13 | Copper Straight-Through<br/>Fa0/4 ↔ Fa0"| F2
+
+    SW1 -->|"14 | Copper Straight-Through<br/>Fa0/5 ↔ Fa0"| S1
+    SW1 -->|"15 | Copper Straight-Through<br/>Fa0/6 ↔ Fa0"| S2
+
+    SW1 -->|"16 | Copper Straight-Through<br/>Fa0/7 ↔ Port 0"| AP1
+    SW1 -->|"17 | Copper Straight-Through<br/>Fa0/8 ↔ Port 0"| AP2
+
+    %% -------- FLOOR 2 --------
+    subgraph FLOOR2["FLOOR 2 - TECHNICAL OPERATIONS"]
         direction TB
 
-        SW1["SW-FLOOR1<br/>Cisco 2960-24TT<br/>Floor 1 Access Switch"]
+        SW2["SW-FLOOR2<br/>Cisco Catalyst 2960-24TT<br/>Floor 2 Access Switch"]
 
-        subgraph ADMIN_DEPT["ADMINISTRATION AND HR - VLAN 10"]
+        subgraph ENGINEERING["NETWORK ENGINEERING - VLAN 40"]
             direction LR
-            ADM1["PC-ADMIN-01<br/>PC-PT"]
-            ADM2["PC-ADMIN-02<br/>PC-PT"]
+            N1["PC-NETENG-01<br/>PC-PT"]
+            N2["PC-NETENG-02<br/>PC-PT"]
         end
 
-        subgraph FINANCE_DEPT["FINANCE - VLAN 20"]
+        subgraph SUPPORT["TECHNICAL SUPPORT - VLAN 50"]
             direction LR
-            FIN1["PC-FINANCE-01<br/>PC-PT"]
-            FIN2["PC-FINANCE-02<br/>PC-PT"]
+            T1["PC-SUPPORT-01<br/>PC-PT"]
+            T2["PC-SUPPORT-02<br/>PC-PT"]
         end
 
-        subgraph SALES_DEPT["SALES AND CUSTOMER SUPPORT - VLAN 30"]
+        subgraph WIFI2["FLOOR 2 WIRELESS"]
             direction LR
-            SALES1["PC-SALES-01<br/>PC-PT"]
-            SALES2["PC-SALES-02<br/>PC-PT"]
-        end
-
-        subgraph FLOOR1_WIFI["FLOOR 1 WIRELESS NETWORK"]
-            direction LR
-
-            AP1["AP-STAFF-F1<br/>AccessPoint-PT<br/>VLAN 70"]
-
-            AP2["AP-GUEST-F1<br/>AccessPoint-PT<br/>VLAN 80"]
+            AP3["AP-STAFF-F2<br/>Staff Wi-Fi<br/>VLAN 70"]
+            AP4["AP-GUEST-F2<br/>Guest Wi-Fi<br/>VLAN 80"]
         end
     end
 
-    subgraph FLOOR2["FLOOR 2 - TECHNICAL DEPARTMENTS"]
-        direction TB
+    %% FLOOR 2 WIRED LINKS
+    SW2 -->|"18 | Copper Straight-Through<br/>Fa0/1 ↔ Fa0"| N1
+    SW2 -->|"19 | Copper Straight-Through<br/>Fa0/2 ↔ Fa0"| N2
 
-        SW2["SW-FLOOR2<br/>Cisco 2960-24TT<br/>Floor 2 Access Switch"]
+    SW2 -->|"20 | Copper Straight-Through<br/>Fa0/3 ↔ Fa0"| T1
+    SW2 -->|"21 | Copper Straight-Through<br/>Fa0/4 ↔ Fa0"| T2
 
-        subgraph NETWORK_ENG["NETWORK ENGINEERING - VLAN 40"]
-            direction LR
-            ENG1["PC-NETENG-01<br/>PC-PT"]
-            ENG2["PC-NETENG-02<br/>PC-PT"]
-        end
+    SW2 -->|"22 | Copper Straight-Through<br/>Fa0/5 ↔ Port 0"| AP3
+    SW2 -->|"23 | Copper Straight-Through<br/>Fa0/6 ↔ Port 0"| AP4
 
-        subgraph TECH_SUPPORT["TECHNICAL SUPPORT - VLAN 50"]
-            direction LR
-            TECH1["PC-SUPPORT-01<br/>PC-PT"]
-            TECH2["PC-SUPPORT-02<br/>PC-PT"]
-        end
-
-        subgraph FLOOR2_WIFI["FLOOR 2 WIRELESS NETWORK"]
-            direction LR
-
-            AP3["AP-STAFF-F2<br/>AccessPoint-PT<br/>VLAN 70"]
-
-            AP4["AP-GUEST-F2<br/>AccessPoint-PT<br/>VLAN 80"]
-        end
-
-        subgraph WIRELESS_CLIENTS["WIRELESS CLIENT DEVICES"]
-            direction LR
-
-            LAP1["LAPTOP-STAFF<br/>Laptop-PT"]
-
-            LAP2["LAPTOP-GUEST<br/>Laptop-PT"]
-        end
+    %% -------- WIRELESS CLIENTS --------
+    subgraph CLIENTS["WIRELESS ENDPOINTS"]
+        direction LR
+        LAP1["LAPTOP-STAFF<br/>Staff Employee"]
+        LAP2["LAPTOP-GUEST<br/>Guest Visitor"]
     end
 
-    %% ==========================================
-    %% MAIN ISP AND ROUTER CONNECTIONS
-    %% COPPER STRAIGHT-THROUGH
-    %% ==========================================
+    AP1 -.->|"Wi-Fi Association<br/>NETLAB-STAFF"| LAP1
+    AP2 -.->|"Wi-Fi Association<br/>NETLAB-GUEST"| LAP2
 
-    ISP -->|"01 - Copper Straight-Through<br/>ISP G0/0 ↔ R1 G0/1"| R1
+    %% -------- STYLING --------
+    classDef routers fill:#DCEBFF,stroke:#2563EB,color:#12304A,stroke-width:2px
+    classDef switches fill:#D9F2E6,stroke:#15803D,color:#14532D,stroke-width:2px
+    classDef servers fill:#FFF1D6,stroke:#D97706,color:#713F12,stroke-width:2px
+    classDef PCs fill:#EDE9FE,stroke:#7C3AED,color:#3B0764
+    classDef APs fill:#CFFAFE,stroke:#0891B2,color:#164E63
+    classDef printers fill:#E5E7EB,stroke:#4B5563,color:#1F2937
+    classDef external fill:#FFE4E6,stroke:#E11D48,color:#881337
 
-    ISP -->|"02 - Copper Straight-Through<br/>ISP G0/1 ↔ WEB Fa0"| WEB
-
-    %% ==========================================
-    %% ROUTER TO CORE SWITCH
-    %% ==========================================
-
-    R1 -->|"03 - Copper Straight-Through<br/>R1 G0/0 ↔ CORE G0/1<br/>802.1Q Trunk"| CORE
-
-    %% ==========================================
-    %% CORE TO FLOOR SWITCHES
-    %% ==========================================
-
-    CORE -->|"04 - Copper Straight-Through<br/>CORE G0/2 ↔ FLOOR1 G0/1<br/>Trunk"| SW1
-
-    SW1 -->|"05 - Copper Straight-Through<br/>FLOOR1 G0/2 ↔ FLOOR2 G0/1<br/>Trunk"| SW2
-
-    %% ==========================================
-    %% CORE SWITCH TO SERVERS AND PRINTER
-    %% ==========================================
-
-    CORE -->|"06 - Copper Straight-Through<br/>CORE Fa0/1 ↔ SRV01 Fa0<br/>VLAN 60"| SRV1
-
-    CORE -->|"07 - Copper Straight-Through<br/>CORE Fa0/2 ↔ SRV02 Fa0<br/>VLAN 60"| SRV2
-
-    CORE -->|"08 - Copper Straight-Through<br/>CORE Fa0/3 ↔ NAS Fa0<br/>VLAN 60"| NAS
-
-    CORE -->|"09 - Copper Straight-Through<br/>CORE Fa0/4 ↔ PRINTER Fa0<br/>VLAN 90"| PRINTER
-
-    %% ==========================================
-    %% FLOOR 1 - ADMINISTRATION AND HR
-    %% ==========================================
-
-    SW1 -->|"10 - Copper Straight-Through<br/>FLOOR1 Fa0/1 ↔ ADMIN01 Fa0"| ADM1
-
-    SW1 -->|"11 - Copper Straight-Through<br/>FLOOR1 Fa0/2 ↔ ADMIN02 Fa0"| ADM2
-
-    %% ==========================================
-    %% FLOOR 1 - FINANCE
-    %% ==========================================
-
-    SW1 -->|"12 - Copper Straight-Through<br/>FLOOR1 Fa0/3 ↔ FINANCE01 Fa0"| FIN1
-
-    SW1 -->|"13 - Copper Straight-Through<br/>FLOOR1 Fa0/4 ↔ FINANCE02 Fa0"| FIN2
-
-    %% ==========================================
-    %% FLOOR 1 - SALES
-    %% ==========================================
-
-    SW1 -->|"14 - Copper Straight-Through<br/>FLOOR1 Fa0/5 ↔ SALES01 Fa0"| SALES1
-
-    SW1 -->|"15 - Copper Straight-Through<br/>FLOOR1 Fa0/6 ↔ SALES02 Fa0"| SALES2
-
-    %% ==========================================
-    %% FLOOR 1 - WIRELESS ACCESS POINTS
-    %% ==========================================
-
-    SW1 -->|"16 - Copper Straight-Through<br/>FLOOR1 Fa0/7 ↔ STAFF AP Ethernet"| AP1
-
-    SW1 -->|"17 - Copper Straight-Through<br/>FLOOR1 Fa0/8 ↔ GUEST AP Ethernet"| AP2
-
-    %% ==========================================
-    %% FLOOR 2 - NETWORK ENGINEERING
-    %% ==========================================
-
-    SW2 -->|"18 - Copper Straight-Through<br/>FLOOR2 Fa0/1 ↔ NETENG01 Fa0"| ENG1
-
-    SW2 -->|"19 - Copper Straight-Through<br/>FLOOR2 Fa0/2 ↔ NETENG02 Fa0"| ENG2
-
-    %% ==========================================
-    %% FLOOR 2 - TECHNICAL SUPPORT
-    %% ==========================================
-
-    SW2 -->|"20 - Copper Straight-Through<br/>FLOOR2 Fa0/3 ↔ SUPPORT01 Fa0"| TECH1
-
-    SW2 -->|"21 - Copper Straight-Through<br/>FLOOR2 Fa0/4 ↔ SUPPORT02 Fa0"| TECH2
-
-    %% ==========================================
-    %% FLOOR 2 - WIRELESS ACCESS POINTS
-    %% ==========================================
-
-    SW2 -->|"22 - Copper Straight-Through<br/>FLOOR2 Fa0/5 ↔ STAFF AP Ethernet"| AP3
-
-    SW2 -->|"23 - Copper Straight-Through<br/>FLOOR2 Fa0/6 ↔ GUEST AP Ethernet"| AP4
-
-    %% ==========================================
-    %% WIRELESS CONNECTIONS - NO CABLE
-    %% ==========================================
-
-    AP1 -.->|"Wi-Fi: NETLAB-STAFF"| LAP1
-
-    AP2 -.->|"Wi-Fi: NETLAB-GUEST"| LAP2
-
-    %% ==========================================
-    %% VISUAL STYLES
-    %% ==========================================
-
-    classDef router fill:#DCEBFF,stroke:#2563EB,color:#102A43,stroke-width:2px
-    classDef switches fill:#D9F2E6,stroke:#16834A,color:#10452A,stroke-width:2px
-    classDef servers fill:#FFF0D6,stroke:#C47A12,color:#603C0A,stroke-width:2px
-    classDef computers fill:#F0E5FF,stroke:#8053B7,color:#38205A
-    classDef wireless fill:#DFF6F5,stroke:#138A86,color:#064B48
-    classDef isp fill:#FFE4E6,stroke:#BE123C,color:#6F1230
-    classDef printer fill:#EEEEEE,stroke:#555555,color:#222222
-
-    class R1,ISP router
+    class R1,ISP routers
     class CORE,SW1,SW2 switches
-    class SRV1,SRV2,NAS servers
-    class WEB isp
-    class ADM1,ADM2,FIN1,FIN2,SALES1,SALES2,ENG1,ENG2,TECH1,TECH2,LAP1,LAP2 computers
-    class AP1,AP2,AP3,AP4 wireless
-    class PRINTER printer
+    class DHCP,INTRANET,NAS servers
+    class WEB external
+    class A1,A2,F1,F2,S1,S2,N1,N2,T1,T2,LAP1,LAP2 PCs
+    class AP1,AP2,AP3,AP4 APs
+    class PRINTER printers
 ````
 
 

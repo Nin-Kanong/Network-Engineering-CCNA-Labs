@@ -194,12 +194,23 @@ Router# copy running-config startup-config
 
 ### Verify all configurations
 
-Check router IPv6 addresses:
+**Check router IPv6 addresses:**
 ````
 Router# show ipv6 interface brief
 ````
+**Output:**
+````
+GigabitEthernet0/0/0       [up/up]
+    FE80::1
+    2001:DB8:ABCD:1::1
+GigabitEthernet0/0/1       [up/up]
+    FE80::2
+    2001:DB8:ABCD:2::2
+````
 
-Check IPv6 routing table:
+
+
+**Check IPv6 routing table:**
 ````
 Router# show ipv6 route
 ````
@@ -238,73 +249,52 @@ Router# show ipv6 dhcp binding
 
 
 ### Configure PC1
-Click **PC1** -> Select **Desktop** -> Click **IP Configuration** -> Find IPv6 Configuration -> Select **Auto Config**:
+Click **PC1** -> Select **Desktop** -> Click **IP Configuration** -> Find IPv6 Configuration -> Select **Automatic**:
 
+<img width="1097" height="715" alt="image" src="https://github.com/user-attachments/assets/405f3b7a-ce18-48a7-8787-9e2ad6fdecf9" />
 
 
+Now we completed.
 
 
+**Configure IPv6 on all four PCs**
 
+Set the IPv6 Configuration to **Automatic** on every PC.
 
+| PC  | Network                  | IPv6 Configuration |
+| --- | ------------------------ | ------------------ |
+| PC1 | Stateless DHCPv6 (SLAAC) | Automatic          |
+| PC2 | Stateless DHCPv6 (SLAAC) | Automatic          |
+| PC3 | Stateful DHCPv6          | Automatic          |
+| PC4 | Stateful DHCPv6          | Automatic          |
 
+### **Steps (repeat for all four PCs)**
 
+1. Click the PC.
+2. Open **Desktop**.
+3. Select **IP Configuration**.
+4. Under IPv6 Configuration, select **Automatic**.
 
+-----
 
 
 
 
+## Testing
 
 
+### PC1
 
+Open **PC1** → **Desktop** → **Command Prompt**.
 
+````cmd
+ipconfig
+````
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/6f33f8f9-b5de-4fb1-8d5b-dae407601163" />
 
 
 
+Now we got successful.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+----

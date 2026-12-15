@@ -116,8 +116,8 @@ Use these exact device models in Cisco Packet Tracer.
 
 This diagram includes all the physical devices and their cable connections
 
+<img width="5236" height="2888" alt="image" src="https://github.com/user-attachments/assets/dddeb5b0-4f78-47f0-8bff-e962c833fbfb" />
 
-<img width="5194" height="3122" alt="image" src="https://github.com/user-attachments/assets/1f20976e-336f-4c08-b5ee-3164947efdcd" />
 
 
 
@@ -128,48 +128,62 @@ This diagram includes all the physical devices and their cable connections
 
 **Cable type:** Copper Straight-Through for all 23 Ethernet connections.
 
-#### **Router and Core Switch Connections**
+#### **Main router connections**
 
-| No. | From       | Interface | To         | Interface |
-| --- | ---------- | --------- | ---------- | --------- |
-| 1   | NETLAB-R1  | G0/0      | SW-CORE    | Fa0/24    |
-| 2   | NETLAB-R1  | G0/1      | NETLAB-ISP | G0/0      |
-| 3   | NETLAB-ISP | G0/1      | ISP-WEB01  | Fa0       |
-| 4   | SW-CORE    | G0/1      | SW-FLOOR1  | G0/1      |
-| 5   | SW-CORE    | G0/2      | SW-FLOOR2  | G0/1      |
+| No. | First Device | Interface | Second Device | Interface | Cable                   |
+| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
+| 1   | NETLAB-R1    | G0/0      | SW-CORE       | Fa0/24    | Copper Straight-Through |
+| 2   | NETLAB-R1    | G0/1      | NETLAB-ISP    | G0/0      | Copper Straight-Through |
+| 3   | NETLAB-ISP   | G0/1      | ISP-WEB01     | Fa0       | Copper Straight-Through |
 
-#### **Central Server Room**
+#### **Core and floor switch connections**
 
-| No. | From             | Interface | To      | Interface |
-| --- | ---------------- | --------- | ------- | --------- |
-| 6   | NETLAB-SRV01     | Fa0       | SW-CORE | Fa0/1     |
-| 7   | NETLAB-SRV02     | Fa0       | SW-CORE | Fa0/2     |
-| 8   | NETLAB-NAS01     | Fa0       | SW-CORE | Fa0/3     |
-| 9   | NETLAB-PRINTER01 | Fa0       | SW-CORE | Fa0/4     |
+| No. | First Device | Interface | Second Device | Interface | Cable                   |
+| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
+| 4   | SW-CORE      | G0/1      | SW-FLOOR1     | G0/1      | Copper Straight-Through |
+| 5   | SW-CORE      | G0/2      | SW-FLOOR2     | G0/1      | Copper Straight-Through |
 
-#### **Floor 1 - Business Departments**
 
-| No. | From Device  | Interface | To Device | Switch Port |
-| --- | ------------ | --------- | --------- | ----------- |
-| 10  | ADMIN-PC01   | Fa0       | SW-FLOOR1 | Fa0/1       |
-| 11  | ADMIN-PC02   | Fa0       | SW-FLOOR1 | Fa0/2       |
-| 12  | FINANCE-PC01 | Fa0       | SW-FLOOR1 | Fa0/3       |
-| 13  | FINANCE-PC02 | Fa0       | SW-FLOOR1 | Fa0/4       |
-| 14  | SALES-PC01   | Fa0       | SW-FLOOR1 | Fa0/5       |
-| 15  | SALES-PC02   | Fa0       | SW-FLOOR1 | Fa0/6       |
-| 16  | AP-STAFF-F1  | Port 0    | SW-FLOOR1 | Fa0/7       |
-| 17  | AP-GUEST-F1  | Port 0    | SW-FLOOR1 | Fa0/8       |
+#### **Server room connections**
 
-#### **Floor 2 - Technical Departments**
+| No. | First Device     | Interface | Second Device | Interface | Cable                   |
+| --- | ---------------- | --------- | ------------- | --------- | ----------------------- |
+| 6   | NETLAB-SRV01     | Fa0       | SW-CORE       | Fa0/1     | Copper Straight-Through |
+| 7   | NETLAB-SRV02     | Fa0       | SW-CORE       | Fa0/2     | Copper Straight-Through |
+| 8   | NETLAB-NAS01     | Fa0       | SW-CORE       | Fa0/3     | Copper Straight-Through |
+| 9   | NETLAB-PRINTER01 | Fa0       | SW-CORE       | Fa0/4     | Copper Straight-Through |
 
-| No. | From Device | Interface | To Device | Switch Port |
-| --- | ----------- | --------- | --------- | ----------- |
-| 18  | ENG-PC01    | Fa0       | SW-FLOOR2 | Fa0/1       |
-| 19  | ENG-PC02    | Fa0       | SW-FLOOR2 | Fa0/2       |
-| 20  | TECH-PC01   | Fa0       | SW-FLOOR2 | Fa0/3       |
-| 21  | TECH-PC02   | Fa0       | SW-FLOOR2 | Fa0/4       |
-| 22  | AP-STAFF-F2 | Port 0    | SW-FLOOR2 | Fa0/5       |
-| 23  | AP-GUEST-F2 | Port 0    | SW-FLOOR2 | Fa0/6       |
+#### **Floor 1 connections**
+
+| No. | First Device | Interface | Second Device | Interface | Cable                   |
+| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
+| 10  | ADMIN-PC01   | Fa0       | SW-FLOOR1     | Fa0/1     | Copper Straight-Through |
+| 11  | ADMIN-PC02   | Fa0       | SW-FLOOR1     | Fa0/2     | Copper Straight-Through |
+| 12  | FINANCE-PC01 | Fa0       | SW-FLOOR1     | Fa0/3     | Copper Straight-Through |
+| 13  | FINANCE-PC02 | Fa0       | SW-FLOOR1     | Fa0/4     | Copper Straight-Through |
+| 14  | SALES-PC01   | Fa0       | SW-FLOOR1     | Fa0/5     | Copper Straight-Through |
+| 15  | SALES-PC02   | Fa0       | SW-FLOOR1     | Fa0/6     | Copper Straight-Through |
+| 16  | AP-STAFF-F1  | Port 0    | SW-FLOOR1     | Fa0/7     | Copper Straight-Through |
+| 17  | AP-GUEST-F1  | Port 0    | SW-FLOOR1     | Fa0/8     | Copper Straight-Through |
+
+#### **Floor 2 connections**
+
+| No. | First Device | Interface | Second Device | Interface | Cable                   |
+| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
+| 18  | ENG-PC01     | Fa0       | SW-FLOOR2     | Fa0/1     | Copper Straight-Through |
+| 19  | ENG-PC02     | Fa0       | SW-FLOOR2     | Fa0/2     | Copper Straight-Through |
+| 20  | TECH-PC01    | Fa0       | SW-FLOOR2     | Fa0/3     | Copper Straight-Through |
+| 21  | TECH-PC02    | Fa0       | SW-FLOOR2     | Fa0/4     | Copper Straight-Through |
+| 22  | AP-STAFF-F2  | Port 0    | SW-FLOOR2     | Fa0/5     | Copper Straight-Through |
+| 23  | AP-GUEST-F2  | Port 0    | SW-FLOOR2     | Fa0/6     | Copper Straight-Through |
+
+#### **Wireless connections (no Ethernet cable)**
+
+| No. | Wireless Device | Connected Access Point | SSID         | Connection |
+| --- | --------------- | ---------------------- | ------------ | ---------- |
+| 1   | LAPTOP-STAFF    | AP-STAFF-F1            | NETLAB-STAFF | Wireless   |
+| 2   | LAPTOP-GUEST    | AP-GUEST-F1            | NETLAB-GUEST | Wireless   |
+
 
 
 ---

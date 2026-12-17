@@ -70,7 +70,10 @@
 
 
 
-## Final architecture
+## Final Architecture
+
+
+<img width="1881" height="686" alt="image" src="https://github.com/user-attachments/assets/79eb2345-6e56-4796-ac33-de78f1661370" />
 
 
 
@@ -407,6 +410,7 @@ Do this on both laptops.
 3. Open **IP Configuration**.
 4. Select **DHCP**.
 
+<img width="868" height="677" alt="image" src="https://github.com/user-attachments/assets/c58d991f-939f-42a9-8aaf-97fa6fd80ef6" />
 
 
 
@@ -418,50 +422,22 @@ Do this on both laptops.
 4. Select **DHCP**.
 
 
+<img width="870" height="690" alt="image" src="https://github.com/user-attachments/assets/1730ce87-0766-48ce-828e-7962c5c1c8e0" />
 
 
 
+Mow we completed the lab.
 
 
 
+------
+
+
+### Now we got successful to configure **FHRP**:
+
+
+<img width="1901" height="1077" alt="image" src="https://github.com/user-attachments/assets/9663803e-517f-4719-9eb4-8ca0f942264a" />
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+------------------

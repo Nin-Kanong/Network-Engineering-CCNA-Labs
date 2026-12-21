@@ -116,7 +116,8 @@ Use these exact device models in Cisco Packet Tracer.
 
 This diagram includes all the physical devices and their cable connections
 
-<img width="5236" height="2888" alt="image" src="https://github.com/user-attachments/assets/dddeb5b0-4f78-47f0-8bff-e962c833fbfb" />
+<img width="6898" height="2126" alt="image" src="https://github.com/user-attachments/assets/0570eb37-c1ef-4d42-bb17-72fe673d64ac" />
+
 
 
 

@@ -129,61 +129,100 @@ This diagram includes all the physical devices and their cable connections
 
 **Cable type:** Copper Straight-Through for all 23 Ethernet connections.
 
-#### **Main router connections**
-
-| No. | First Device | Interface | Second Device | Interface | Cable                   |
-| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
-| 1   | NETLAB-R1    | G0/0      | SW-CORE       | Fa0/24    | Copper Straight-Through |
-| 2   | NETLAB-R1    | G0/1      | NETLAB-ISP    | G0/0      | Copper Straight-Through |
-| 3   | NETLAB-ISP   | G0/1      | ISP-WEB01     | Fa0       | Copper Straight-Through |
-
-#### **Core and floor switch connections**
-
-| No. | First Device | Interface | Second Device | Interface | Cable                   |
-| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
-| 4   | SW-CORE      | G0/1      | SW-FLOOR1     | G0/1      | Copper Straight-Through |
-| 5   | SW-CORE      | G0/2      | SW-FLOOR2     | G0/1      | Copper Straight-Through |
 
 
-#### **Server room connections**
 
-| No. | First Device     | Interface | Second Device | Interface | Cable                   |
-| --- | ---------------- | --------- | ------------- | --------- | ----------------------- |
-| 6   | NETLAB-SRV01     | Fa0       | SW-CORE       | Fa0/1     | Copper Straight-Through |
-| 7   | NETLAB-SRV02     | Fa0       | SW-CORE       | Fa0/2     | Copper Straight-Through |
-| 8   | NETLAB-NAS01     | Fa0       | SW-CORE       | Fa0/3     | Copper Straight-Through |
-| 9   | NETLAB-PRINTER01 | Fa0       | SW-CORE       | Fa0/4     | Copper Straight-Through |
 
-#### **Floor 1 connections**
+Understood. We will use **separate tables for every network section**, exactly like your example. I will also add a **Cable Type** column so you know which cable to select in Cisco Packet Tracer.
 
-| No. | First Device | Interface | Second Device | Interface | Cable                   |
-| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
-| 10  | ADMIN-PC01   | Fa0       | SW-FLOOR1     | Fa0/1     | Copper Straight-Through |
-| 11  | ADMIN-PC02   | Fa0       | SW-FLOOR1     | Fa0/2     | Copper Straight-Through |
-| 12  | FINANCE-PC01 | Fa0       | SW-FLOOR1     | Fa0/3     | Copper Straight-Through |
-| 13  | FINANCE-PC02 | Fa0       | SW-FLOOR1     | Fa0/4     | Copper Straight-Through |
-| 14  | SALES-PC01   | Fa0       | SW-FLOOR1     | Fa0/5     | Copper Straight-Through |
-| 15  | SALES-PC02   | Fa0       | SW-FLOOR1     | Fa0/6     | Copper Straight-Through |
-| 16  | AP-STAFF-F1  | Port 0    | SW-FLOOR1     | Fa0/7     | Copper Straight-Through |
-| 17  | AP-GUEST-F1  | Port 0    | SW-FLOOR1     | Fa0/8     | Copper Straight-Through |
+# **4. Router and core connections**
 
-#### **Floor 2 connections**
+| No. | From Device | Interface | To Device  | Interface | Cable Type              |
+| --- | ----------- | --------- | ---------- | --------- | ----------------------- |
+| 1   | NETLAB-R1   | G0/0      | SW-CORE    | Fa0/24    | Copper Straight-Through |
+| 2   | NETLAB-R1   | G0/1      | NETLAB-ISP | G0/0      | Copper Cross-Over       |
+| 3   | NETLAB-ISP  | G0/1      | ISP-WEB01  | Fa0       | Copper Straight-Through |
+| 4   | SW-CORE     | G0/1      | SW-FLOOR1  | G0/1      | Copper Cross-Over       |
+| 5   | SW-CORE     | G0/2      | SW-FLOOR2  | G0/1      | Copper Cross-Over       |
 
-| No. | First Device | Interface | Second Device | Interface | Cable                   |
-| --- | ------------ | --------- | ------------- | --------- | ----------------------- |
-| 18  | ENG-PC01     | Fa0       | SW-FLOOR2     | Fa0/1     | Copper Straight-Through |
-| 19  | ENG-PC02     | Fa0       | SW-FLOOR2     | Fa0/2     | Copper Straight-Through |
-| 20  | TECH-PC01    | Fa0       | SW-FLOOR2     | Fa0/3     | Copper Straight-Through |
-| 21  | TECH-PC02    | Fa0       | SW-FLOOR2     | Fa0/4     | Copper Straight-Through |
-| 22  | AP-STAFF-F2  | Port 0    | SW-FLOOR2     | Fa0/5     | Copper Straight-Through |
-| 23  | AP-GUEST-F2  | Port 0    | SW-FLOOR2     | Fa0/6     | Copper Straight-Through |
+# **5. Central server room**
 
-#### **Wireless connections (no Ethernet cable)**
+| No. | From Device | Interface | To Device        | Interface | Cable Type       | VLAN |
+| --- | ----------- | --------- | ---------------- | --------- | ---------------- | ---- |
+| 6   | SW-CORE     | Fa0/1     | NETLAB-SRV01     | Fa0       | Straight-Through | 60   |
+| 7   | SW-CORE     | Fa0/2     | NETLAB-SRV02     | Fa0       | Straight-Through | 60   |
+| 8   | SW-CORE     | Fa0/3     | NETLAB-NAS01     | Fa0       | Straight-Through | 60   |
+| 9   | SW-CORE     | Fa0/4     | NETLAB-PRINTER01 | Fa0       | Straight-Through | 90   |
 
-| No. | Wireless Device | Connected Access Point | SSID         | Connection |
-| --- | --------------- | ---------------------- | ------------ | ---------- |
-| 1   | LAPTOP-STAFF    | AP-STAFF-F1            | NETLAB-STAFF | Wireless   |
-| 2   | LAPTOP-GUEST    | AP-GUEST-F1            | NETLAB-GUEST | Wireless   |
+# **6. Floor 1 — SW-FLOOR1**
+
+11 access connections
+
+| No. | From Device  | Interface | SW-FLOOR1 Port | Cable Type       | VLAN |
+| --- | ------------ | --------- | -------------- | ---------------- | ---- |
+| 10  | HR-PC01      | Fa0       | Fa0/1          | Straight-Through | 10   |
+| 11  | HR-PC02      | Fa0       | Fa0/2          | Straight-Through | 10   |
+| 12  | HR-PC03      | Fa0       | Fa0/3          | Straight-Through | 10   |
+| 13  | ADMIN-PC01   | Fa0       | Fa0/4          | Straight-Through | 10   |
+| 14  | ADMIN-PC02   | Fa0       | Fa0/5          | Straight-Through | 10   |
+| 15  | FINANCE-PC01 | Fa0       | Fa0/6          | Straight-Through | 20   |
+| 16  | FINANCE-PC02 | Fa0       | Fa0/7          | Straight-Through | 20   |
+| 17  | SALES-PC01   | Fa0       | Fa0/8          | Straight-Through | 30   |
+| 18  | SALES-PC02   | Fa0       | Fa0/9          | Straight-Through | 30   |
+| 19  | AP-STAFF-F1  | Port 0    | Fa0/10         | Straight-Through | 70   |
+| 20  | AP-GUEST-F1  | Port 0    | Fa0/11         | Straight-Through | 80   |
+
+**Floor 1 uplink**
+
+| From Device | Interface | To Device | Interface | Cable Type        |
+| ----------- | --------- | --------- | --------- | ----------------- |
+| SW-FLOOR1   | G0/1      | SW-CORE   | G0/1      | Copper Cross-Over |
+
+# **7. Floor 2 — SW-FLOOR2**
+
+7 access connections
+
+| No. | From Device | Interface | SW-FLOOR2 Port | Cable Type       | VLAN |
+| --- | ----------- | --------- | -------------- | ---------------- | ---- |
+| 21  | ENG-PC01    | Fa0       | Fa0/1          | Straight-Through | 40   |
+| 22  | ENG-PC02    | Fa0       | Fa0/2          | Straight-Through | 40   |
+| 23  | ENG-PC03    | Fa0       | Fa0/3          | Straight-Through | 40   |
+| 24  | TECH-PC01   | Fa0       | Fa0/4          | Straight-Through | 50   |
+| 25  | TECH-PC02   | Fa0       | Fa0/5          | Straight-Through | 50   |
+| 26  | AP-STAFF-F2 | Port 0    | Fa0/6          | Straight-Through | 70   |
+| 27  | AP-GUEST-F2 | Port 0    | Fa0/7          | Straight-Through | 80   |
+
+**Floor 2 uplink**
+
+| From Device | Interface | To Device | Interface | Cable Type        |
+| ----------- | --------- | --------- | --------- | ----------------- |
+| SW-FLOOR2   | G0/1      | SW-CORE   | G0/2      | Copper Cross-Over |
+
+
+
+
+
+# **9. Important: VLAN 99 vs VLAN 999**
+
+| VLAN | Name          | Purpose                                                                  |
+| ---- | ------------- | ------------------------------------------------------------------------ |
+| 99   | MANAGEMENT    | Management IP addresses for switches                                     |
+| 999  | NATIVE_UNUSED | Native VLAN on trunk connections; unused ports can also be assigned here |
+
+**Do not confuse VLAN 999 with physical interface Fa0/999.** It is a VLAN ID, not a switch port.
+
+For your project, VLAN 999 will be configured on these trunk connections:
+
+| From         | To             | Native VLAN |
+| ------------ | -------------- | ----------- |
+| SW-CORE G0/1 | SW-FLOOR1 G0/1 | 999         |
+| SW-CORE G0/2 | SW-FLOOR2 G0/1 | 999         |
+
+The router connection to SW-CORE Fa0/24 is a routed connection, not a trunk.
+
+
+
+
 
 
 

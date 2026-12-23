@@ -529,7 +529,161 @@ SW-CORE# write memory
 
 ## Part 3: Configure SW-FLOOR1
 
-SW-FLOOR1 connects the first-floor employee computers and wireless access points.
+**SW-FLOOR1** connects the first-floor employee computers and wireless access points.
+
+
+### 1. Configure hostname and VLANs
+
+Click **SW-FLOOR1** → **CLI**.
+
+```
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname SW-FLOOR1
+SW-FLOOR1(config)# no ip domain-lookup
+SW-FLOOR1(config)# vtp mode transparent
+```
+
+
+
+
+### 2. Create VLANs individually
+
+
+**Create VLAN 10 - ADMIN_HR**:
+```
+SW-FLOOR1(config)# vlan 10
+SW-FLOOR1(config-vlan)# name ADMIN_HR
+SW-FLOOR1(config-vlan)# exit
+```
+
+**Create VLAN 20 - FINANCE**:
+```
+SW-FLOOR1(config)# vlan 20
+SW-FLOOR1(config-vlan)# name FINANCE
+SW-FLOOR1(config-vlan)# exit
+```
+
+**Create VLAN 30 - SALES**:
+```
+SW-FLOOR1(config)# vlan 30
+SW-FLOOR1(config-vlan)# name SALES
+SW-FLOOR1(config-vlan)# exit
+```
+
+**Create VLAN 40 - NETWORK_ENG**:
+```
+SW-FLOOR1(config)# vlan 40
+SW-FLOOR1(config-vlan)# name NETWORK_ENG
+SW-FLOOR1(config-vlan)# exit
+```
+
+**Create VLAN 50 - TECH_SUPPORT**:
+```
+SW-FLOOR1(config)# vlan 50
+SW-FLOOR1(config-vlan)# name TECH_SUPPORT
+SW-FLOOR1(config-vlan)# exit
+```
+
+**Create VLAN 60 - SERVERS**:
+```
+SW-FLOOR1(config)# vlan 60
+SW-FLOOR1(config-vlan)# name SERVERS
+SW-FLOOR1(config-vlan)# exit
+```
+
+
+**Create VLAN 70 - STAFF_WIFI**:
+```
+SW-FLOOR1(config)# vlan 70
+SW-FLOOR1(config-vlan)# name STAFF_WIFI
+SW-FLOOR1(config-vlan)# exit
+```
+
+
+**Create VLAN 80 - GUEST_WIFI**:
+```
+SW-FLOOR1(config)# vlan 80
+SW-FLOOR1(config-vlan)# name GUEST_WIFI
+SW-FLOOR1(config-vlan)# exit
+```
+
+
+**Create VLAN 90 - PRINTERS**:
+```
+SW-FLOOR1(config)# vlan 90
+SW-FLOOR1(config-vlan)# name PRINTERS
+SW-FLOOR1(config-vlan)# exit
+```
+
+
+**Create VLAN 99 - MANAGEMENT**:
+```
+SW-FLOOR1(config)# vlan 99
+SW-FLOOR1(config-vlan)# name MANAGEMENT
+SW-FLOOR1(config-vlan)# exit
+```
+
+
+**Create VLAN 999 - NATIVE_UNUSED**:
+```
+SW-FLOOR1(config)# vlan 999
+SW-FLOOR1(config-vlan)# name NATIVE_UNUSED
+SW-FLOOR1(config-vlan)# exit
+```
+
+
+
+---
+
+
+
+### 3. Configure Administration & HR
+
+Ports `Fa0/1` and `Fa0/2`.
+```
+SW-FLOOR1(config)# interface range fastEthernet 0/1 - 2
+SW-FLOOR1(config-if-range)# description ADMIN_HR_COMPUTERS
+SW-FLOOR1(config-if-range)# switchport mode access
+SW-FLOOR1(config-if-range)# switchport access vlan 10
+SW-FLOOR1(config-if-range)# spanning-tree portfast
+SW-FLOOR1(config-if-range)# no shutdown
+SW-FLOOR1(config-if-range)# exit
+```
+
+
+
+### 4. Configure Finance
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

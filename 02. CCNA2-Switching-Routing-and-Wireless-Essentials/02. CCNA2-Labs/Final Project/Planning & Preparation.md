@@ -83,7 +83,7 @@ We will preserve our original office structure.
 
 
 
-## PART 3 - Packet Tracer device selection
+## PART 3: Packet Tracer device selection
 
 
 ### Device inventory
@@ -130,12 +130,9 @@ This diagram includes all the physical devices and their cable connections
 **Cable type:** Copper Straight-Through for all 23 Ethernet connections.
 
 
-
-
-
 Understood. We will use **separate tables for every network section**, exactly like your example. I will also add a **Cable Type** column so you know which cable to select in Cisco Packet Tracer.
 
-# **4. Router and core connections**
+**Router and core connections**
 
 | No. | From Device | Interface | To Device  | Interface | Cable Type              |
 | --- | ----------- | --------- | ---------- | --------- | ----------------------- |
@@ -145,7 +142,7 @@ Understood. We will use **separate tables for every network section**, exactly l
 | 4   | SW-CORE     | G0/1      | SW-FLOOR1  | G0/1      | Copper Cross-Over       |
 | 5   | SW-CORE     | G0/2      | SW-FLOOR2  | G0/1      | Copper Cross-Over       |
 
-# **5. Central server room**
+**Central server room**
 
 | No. | From Device | Interface | To Device        | Interface | Cable Type       | VLAN |
 | --- | ----------- | --------- | ---------------- | --------- | ---------------- | ---- |
@@ -154,9 +151,7 @@ Understood. We will use **separate tables for every network section**, exactly l
 | 8   | SW-CORE     | Fa0/3     | NETLAB-NAS01     | Fa0       | Straight-Through | 60   |
 | 9   | SW-CORE     | Fa0/4     | NETLAB-PRINTER01 | Fa0       | Straight-Through | 90   |
 
-# **6. Floor 1 — SW-FLOOR1**
-
-11 access connections
+**Floor 1 - SW-FLOOR1**
 
 | No. | From Device  | Interface | SW-FLOOR1 Port | Cable Type       | VLAN |
 | --- | ------------ | --------- | -------------- | ---------------- | ---- |
@@ -178,9 +173,7 @@ Understood. We will use **separate tables for every network section**, exactly l
 | ----------- | --------- | --------- | --------- | ----------------- |
 | SW-FLOOR1   | G0/1      | SW-CORE   | G0/1      | Copper Cross-Over |
 
-# **7. Floor 2 — SW-FLOOR2**
-
-7 access connections
+**Floor 2 - SW-FLOOR2**
 
 | No. | From Device | Interface | SW-FLOOR2 Port | Cable Type       | VLAN |
 | --- | ----------- | --------- | -------------- | ---------------- | ---- |
@@ -201,28 +194,12 @@ Understood. We will use **separate tables for every network section**, exactly l
 
 
 
-
-# **9. Important: VLAN 99 vs VLAN 999**
+**Important: VLAN 99 vs VLAN 999**
 
 | VLAN | Name          | Purpose                                                                  |
 | ---- | ------------- | ------------------------------------------------------------------------ |
 | 99   | MANAGEMENT    | Management IP addresses for switches                                     |
 | 999  | NATIVE_UNUSED | Native VLAN on trunk connections; unused ports can also be assigned here |
-
-**Do not confuse VLAN 999 with physical interface Fa0/999.** It is a VLAN ID, not a switch port.
-
-For your project, VLAN 999 will be configured on these trunk connections:
-
-| From         | To             | Native VLAN |
-| ------------ | -------------- | ----------- |
-| SW-CORE G0/1 | SW-FLOOR1 G0/1 | 999         |
-| SW-CORE G0/2 | SW-FLOOR2 G0/1 | 999         |
-
-The router connection to SW-CORE Fa0/24 is a routed connection, not a trunk.
-
-
-
-
 
 
 
